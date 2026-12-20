@@ -1,0 +1,171 @@
+/*
+ * Retail storefront motion layer.
+ * Short, soft animations: pages fade up on arrival, cards appear in a gentle
+ * stagger, buttons and links ease between states, menus and sheets slide in.
+ * Everything is switched off for people who ask for reduced motion.
+ */
+
+.gp-retail {
+  --gp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --gp-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --gp-dur-fast: 0.16s;
+  --gp-dur: 0.28s;
+  --gp-dur-slow: 0.5s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes gp-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes gp-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes gp-pop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes gp-sheet-up {
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* ---- Page arrival ---- */
+.gp-retail main > .gp-pg-hdr,
+.gp-retail main.retail-shell > *,
+.gp-retail main.gp-page > section,
+.gp-retail main.gp-page > .disc-layout,
+.gp-retail .gp-auth-main > * {
+  animation: gp-rise var(--gp-dur-slow) var(--gp-ease) backwards;
+}
+
+.gp-retail main.retail-shell > *:nth-child(2),
+.gp-retail main.gp-page > *:nth-child(2) {
+  animation-delay: 0.06s;
+}
+
+.gp-retail main.retail-shell > *:nth-child(3),
+.gp-retail main.gp-page > *:nth-child(3) {
+  animation-delay: 0.12s;
+}
+
+.gp-retail main.retail-shell > *:nth-child(n + 4),
+.gp-retail main.gp-page > *:nth-child(n + 4) {
+  animation-delay: 0.18s;
+}
+
+/* ---- Product cards: soft stagger on first paint ---- */
+.gp-retail .gp-pc {
+  animation: gp-rise 0.45s var(--gp-ease) backwards;
+  transition:
+    transform var(--gp-dur) var(--gp-ease),
+    box-shadow var(--gp-dur) var(--gp-ease),
+    border-color var(--gp-dur) var(--gp-ease);
+}
+
+.gp-retail .disc-masonry > :nth-child(2) .gp-pc,
+.gp-retail .disc-masonry > .gp-pc:nth-child(2) { animation-delay: 0.04s; }
+.gp-retail .disc-masonry > :nth-child(3) .gp-pc,
+.gp-retail .disc-masonry > .gp-pc:nth-child(3) { animation-delay: 0.08s; }
+.gp-retail .disc-masonry > :nth-child(4) .gp-pc,
+.gp-retail .disc-masonry > .gp-pc:nth-child(4) { animation-delay: 0.12s; }
+.gp-retail .disc-masonry > :nth-child(5) .gp-pc,
+.gp-retail .disc-masonry > .gp-pc:nth-child(5) { animation-delay: 0.16s; }
+.gp-retail .disc-masonry > :nth-child(n + 6) .gp-pc,
+.gp-retail .disc-masonry > .gp-pc:nth-child(n + 6) { animation-delay: 0.2s; }
+
+.gp-retail .gp-pc:active:not(.qa-open) {
+  transform: translateY(-1px) scale(0.99);
+}
+
+/* Product photos fade in instead of popping. */
+.gp-retail .gp-pc-img {
+  animation: gp-fade 0.5s ease backwards;
+}
+
+/* ---- Buttons, chips, links: ease between states ---- */
+.gp-retail :is(a, button, [role='button'], .fchip, .fpill, .f-size, .f-color, input, select, textarea) {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: var(--gp-dur-fast);
+  transition-timing-function: var(--gp-ease);
+}
+
+.gp-retail :is(.gp-btn-dark, .btn-dark, .btn-line, .fchip, .fpill, .dfilt-all, .dfilt-sort-btn, .gp-pc-addbtn):active {
+  transform: scale(0.97);
+}
+
+.gp-retail :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--berry);
+  outline-offset: 2px;
+}
+
+/* ---- Menus, dropdowns, popovers ---- */
+.gp-retail :is(.dfilt-sort-menu, .gp-acct-menu, [role='menu'], [role='listbox']):not(.gp-site--bar *) {
+  animation: gp-pop 0.2s var(--gp-ease) backwards;
+  transform-origin: top right;
+}
+
+/* ---- Explore filter sidebar ---- */
+.gp-retail .disc-sidebar.open .disc-sidebar-inner {
+  animation: gp-rise 0.32s var(--gp-ease) backwards;
+}
+
+.gp-retail .disc-sidebar .fgroup {
+  animation: gp-fade 0.3s ease backwards;
+}
+
+@media (max-width: 899px) {
+  .gp-retail .disc-sidebar.open {
+    animation: gp-sheet-up 0.34s var(--gp-ease) backwards;
+  }
+
+  .gp-retail .disc-sidebar.open .disc-sidebar-inner {
+    animation: none;
+  }
+
+  .gp-retail .dsb-ov {
+    animation: gp-fade 0.25s ease backwards;
+  }
+}
+
+/* ---- Modals and dialogs ---- */
+/* not the shared header: its drawer hides with transform, which the animation would override */
+.gp-retail :is([role='dialog'], .gp-modal):not(.gp-site--bar *) {
+  animation: gp-pop 0.26s var(--gp-ease) backwards;
+}
+
+/* ---- Reduced motion: keep everything still ---- */
+@media (prefers-reduced-motion: reduce) {
+  .gp-retail *,
+  .gp-retail *::before,
+  .gp-retail *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

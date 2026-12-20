@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "updatedAt": "2026-03-15T00:00:00.000Z",
+  "exceptions": [
+    {
+      "id": "social-product-recommendations-scrollbar-visibility",
+      "route": "/social/product/[productId]",
+      "section": "recommendations-row",
+      "reason": "Scrollbar rendering differs by OS and browser compositor on horizontal rails.",
+      "approvedBy": "design-system",
+      "approvedAt": "2026-03-15T00:00:00.000Z"
+    }
+  ]
+}

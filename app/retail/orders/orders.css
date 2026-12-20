@@ -1,0 +1,115 @@
+/* Retail My Orders page — matches retail-gedikpascha-orders.html */
+
+.gp-retail .gp-orders-page h2,
+.gp-retail .gp-orders-page h3,
+.gp-retail .gp-orders-page p,
+.gp-retail .gp-orders-page ol {
+  margin: 0;
+}
+
+.gp-retail .gp-orders-page ol {
+  padding: 0;
+}
+
+.gp-retail .gp-orders-page button,
+.gp-retail .gp-orders-page select {
+  font-family: inherit;
+}
+
+.gp-retail .gp-orders-page .track small {
+  font-size: inherit;
+  opacity: 0.8;
+}
+
+.gp-retail .gp-orders-page .gp-modal-box h3 {
+  margin-bottom: 12px;
+}
+
+.gp-retail .gp-orders-page .ret-ex {
+  margin-top: 14px;
+}
+
+.gp-retail .gp-orders-page .ret-note {
+  margin-top: 12px;
+}
+
+.gp-retail .gp-orders-page .ret-submit {
+  width: 100%;
+}
+
+.gp-retail .gp-orders-page .sw-ask {
+  max-width: 420px;
+}
+
+.gp-retail .gp-orders-page .sw-ask-msg {
+  font-size: 13px;
+  color: var(--ink2);
+  line-height: 1.5;
+}
+
+/* ---- from the mock ---- */
+.gp-retail .gp-orders-page .c-input {padding:11px 13px;border:1.5px solid var(--line2);border-radius:9px;font-family:inherit;font-size:12.5px;background:var(--surf);color:var(--ink);width:100%}
+.gp-retail .gp-orders-page .c-input:focus {outline:none;border-color:var(--berry)}
+.gp-retail .gp-orders-page .c-ship-opts {display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.gp-retail .gp-orders-page .c-shipopt {display:flex;gap:10px;align-items:flex-start;padding:12px;border:1.5px solid var(--line2);border-radius:10px;cursor:pointer;font-size:12px}
+.gp-retail .gp-orders-page .c-shipopt input {margin-top:3px}
+.gp-retail .gp-orders-page .c-shipopt div {display:flex;flex-direction:column;gap:2px}
+.gp-retail .gp-orders-page .c-shipopt b {font-size:12.5px}
+.gp-retail .gp-orders-page .c-shipopt span {font-size:11px;color:var(--muted)}
+.gp-retail .gp-orders-page .c-err {font-size:12px;color:var(--berry);font-weight:600;min-height:16px}
+.gp-retail .gp-orders-page .empty-state {text-align:center;padding:60px 20px;color:var(--ink2)}
+.gp-retail .gp-orders-page .empty-state h2 {font-family:var(--font-disp);font-size:20px;margin-bottom:8px;color:var(--ink)}
+.gp-retail .gp-orders-page .empty-state p {font-size:13px;margin-bottom:18px}
+.gp-retail .gp-orders-page .btn-dark {display:inline-block;background:var(--ink);color:#fff;border:none;padding:12px 20px;border-radius:11px;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer}
+.gp-retail .gp-orders-page .btn-dark:hover {background:var(--berry)}
+.gp-retail .gp-orders-page .btn-line {display:inline-block;background:none;color:var(--ink);border:1.5px solid var(--line2);padding:11px 18px;border-radius:11px;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer}
+.gp-retail .gp-orders-page .btn-line:hover {border-color:var(--ink)}
+.gp-retail .gp-orders-page .order-card {background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.gp-retail .gp-orders-page .order-top {display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
+.gp-retail .gp-orders-page .order-top b {font-size:14px}
+.gp-retail .gp-orders-page .order-top span {font-size:12px;color:var(--muted)}
+.gp-retail .gp-orders-page .order-status {font-size:11px;font-weight:800;background:var(--moss-pale);color:var(--moss-dk);padding:5px 10px;border-radius:14px;height:fit-content}
+.gp-retail .gp-orders-page .order-items {display:flex;flex-direction:column;gap:10px}
+.gp-retail .gp-orders-page .order-item {display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center;font-size:12.5px}
+.gp-retail .gp-orders-page .order-item img {width:54px;height:54px;border-radius:9px;object-fit:cover}
+.gp-retail .gp-orders-page .order-item span {display:block;font-size:11px;color:var(--muted)}
+.gp-retail .gp-orders-page .order-foot {display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px}
+.gp-retail .gp-orders-page .nf-small {font-size:11px;color:var(--muted);margin-top:8px}
+.gp-retail .gp-orders-page .c-lbl {display:block;font-size:11px;font-weight:600;color:var(--ink2);margin-bottom:6px}
+.gp-retail .gp-orders-page .c-shipopt.dim {opacity:.5}
+.gp-retail .gp-orders-page select.c-input {appearance:auto}
+.gp-retail .gp-orders-page .track {list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin:6px 0 16px;position:relative}
+.gp-retail .gp-orders-page .track li {position:relative;text-align:center;font-size:11px;color:var(--muted);padding-top:22px}
+.gp-retail .gp-orders-page .track li i {position:absolute;top:4px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--line2);z-index:1}
+.gp-retail .gp-orders-page .track li::before {content:'';position:absolute;top:9px;left:-50%;width:100%;height:2px;background:var(--line2)}
+.gp-retail .gp-orders-page .track li:first-child::before {display:none}
+.gp-retail .gp-orders-page .track li.done i, .gp-retail .gp-orders-page .track li.now i {background:var(--moss)}
+.gp-retail .gp-orders-page .track li.done::before, .gp-retail .gp-orders-page .track li.now::before {background:var(--moss)}
+.gp-retail .gp-orders-page .track li.now {color:var(--ink);font-weight:700}
+.gp-retail .gp-orders-page .track li.now i {box-shadow:0 0 0 4px var(--moss-pale)}
+.gp-retail .gp-orders-page .track li span {display:block}
+.gp-retail .gp-orders-page .track li em {display:block;font-style:normal;font-size:10px;margin-top:2px}
+.gp-retail .gp-orders-page .order-status.off {background:var(--berry-pale);color:var(--berry-dk)}
+.gp-retail .gp-orders-page .order-cancel {font-size:12.5px;background:var(--berry-pale);color:var(--berry-dk);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.gp-retail .gp-orders-page .order-acts {display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.gp-retail .gp-orders-page .order-acts .btn-line {padding:9px 14px;font-size:12px}
+.gp-retail .gp-orders-page .ret-tag {display:block;font-style:normal;font-size:11px;font-weight:700;color:var(--moss-dk);margin-top:3px}
+@media(max-width:900px) {
+  .gp-retail .gp-orders-page .track li {font-size:10px}
+}
+.gp-retail .gp-orders-page .order-card {border-color:var(--line)}
+.gp-retail .gp-orders-page .order-status.ok {background:var(--moss);color:#fff}
+.gp-retail .gp-orders-page .order-acts .order-note {font-size:12.5px;color:var(--muted,#666);align-self:center}
+.gp-retail .gp-orders-page .c-input.bad {border-color:#c62828!important;box-shadow:0 0 0 3px rgba(198,40,40,.12)}
+.gp-retail .gp-orders-page select.c-input:disabled {opacity:.55}
+.gp-retail .gp-orders-page .btn-dark.danger {background:#b3261e;border-color:#b3261e}
+.gp-retail .gp-orders-page .c-ship-opts.bad {outline:2px solid #c62828;outline-offset:4px;border-radius:8px}
+
+/* Real orders: actions under each card, empty and signed-out states */
+.gp-retail .gp-orders-page .order-actions {display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.gp-retail .gp-orders-page .order-actions a {display:inline-flex;align-items:center;height:34px;padding:0 14px;border:1px solid var(--line, #e5e7eb);border-radius:999px;font-size:12.5px;font-weight:600}
+.gp-retail .gp-orders-page .order-noimg {display:block;width:54px;height:54px;border-radius:9px;background:var(--soft, #f3f4f6)}
+.gp-retail .gp-orders-page .oi-price {white-space:nowrap}
+.gp-retail .gp-orders-page .fav-empty {padding:48px 16px;text-align:center}
+.gp-retail .gp-orders-page .fav-empty h2 {margin-bottom:6px}
+.gp-retail .gp-orders-page .fav-empty .gp-btn-dark {display:inline-flex;margin-top:14px}

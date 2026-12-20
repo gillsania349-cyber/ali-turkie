@@ -1,0 +1,2925 @@
+[
+  {
+    "id": "adimla-urban-sneaker",
+    "name": "Urban Leather Sneaker",
+    "brand": "adimla",
+    "cat": "ayakkabi",
+    "sub": "sneaker",
+    "gender": "unisex",
+    "price": 1899,
+    "old": null,
+    "rating": 4.7,
+    "reviews": 412,
+    "sold": 1830,
+    "stock": 40,
+    "material": "deri",
+    "heel": "duz",
+    "isNew": true,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "beyaz",
+        "imgs": [
+          "photo-1608231387042-66d1773070a5"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "soldout": [
+      45
+    ],
+    "desc": "A minimal low-top in full-grain leather with perforated side panels and a cushioned cupsole.",
+    "bullets": [
+      "Full-grain leather upper",
+      "Removable cushioned insole",
+      "Stitched rubber cupsole",
+      "Sole height: 3 cm"
+    ]
+  },
+  {
+    "id": "adimla-retro-runner",
+    "name": "Retro Runner Sneaker",
+    "brand": "adimla",
+    "cat": "ayakkabi",
+    "sub": "sneaker",
+    "gender": "unisex",
+    "price": 1649,
+    "old": 1999,
+    "rating": 4.6,
+    "reviews": 287,
+    "sold": 2410,
+    "stock": 40,
+    "material": "tekstil",
+    "heel": "duz",
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "turuncu",
+        "imgs": [
+          "photo-1600185365926-3a2ce3cdb9eb"
+        ]
+      },
+      {
+        "key": "pembe",
+        "imgs": [
+          "photo-1595950653106-6c9ebd614d3a"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "soldout": [
+      36
+    ],
+    "desc": "A 90s-inspired runner with suede overlays, a mesh base and a chunky foam midsole.",
+    "bullets": [
+      "Mesh and suede upper",
+      "EVA foam midsole",
+      "Padded collar and tongue",
+      "Sole height: 4 cm"
+    ]
+  },
+  {
+    "id": "adimla-canvas-high",
+    "name": "Classic Canvas High-Top",
+    "brand": "adimla",
+    "cat": "ayakkabi",
+    "sub": "sneaker",
+    "gender": "unisex",
+    "price": 1199,
+    "old": null,
+    "rating": 4.5,
+    "reviews": 198,
+    "sold": 960,
+    "stock": 40,
+    "material": "kanvas",
+    "heel": "duz",
+    "isNew": false,
+    "fit": "small",
+    "colors": [
+      {
+        "key": "beyaz",
+        "imgs": [
+          "photo-1578269174432-a8073d86c2e0"
+        ]
+      },
+      {
+        "key": "siyah",
+        "imgs": [
+          "photo-1562105962-2fbaaf107fe3"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "soldout": [],
+    "desc": "The timeless canvas high-top with a vulcanised rubber sole and metal eyelets.",
+    "bullets": [
+      "Cotton canvas upper",
+      "Vulcanised rubber sole",
+      "Metal eyelets",
+      "Runs half a size small"
+    ]
+  },
+  {
+    "id": "adimla-canvas-low",
+    "name": "Everyday Canvas Shoe",
+    "brand": "adimla",
+    "cat": "ayakkabi",
+    "sub": "gunluk",
+    "gender": "unisex",
+    "price": 899,
+    "old": null,
+    "rating": 4.6,
+    "reviews": 164,
+    "sold": 1120,
+    "stock": 40,
+    "material": "kanvas",
+    "heel": "duz",
+    "isNew": true,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "yesil",
+        "imgs": [
+          "photo-1784236404723-bc958ead7dd5",
+          "photo-1784236404795-70e745263086"
+        ]
+      },
+      {
+        "key": "kirmizi",
+        "imgs": [
+          "photo-1650320079970-b4ee8f0dae33"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "soldout": [
+      44
+    ],
+    "desc": "A light canvas lace-up for everyday wear — breathable, washable and easy to pair.",
+    "bullets": [
+      "Cotton canvas upper",
+      "Cushioned footbed",
+      "Flexible rubber sole",
+      "Machine washable at 30°C"
+    ]
+  },
+  {
+    "id": "adimla-suede-casual",
+    "name": "Suede Casual Sneaker",
+    "brand": "adimla",
+    "cat": "ayakkabi",
+    "sub": "gunluk",
+    "gender": "erkek",
+    "price": 1499,
+    "old": null,
+    "rating": 4.4,
+    "reviews": 93,
+    "sold": 410,
+    "stock": 40,
+    "material": "suet",
+    "heel": "duz",
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "kahve",
+        "imgs": [
+          "photo-1549298916-b41d501d3772"
+        ]
+      }
+    ],
+    "sizes": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "soldout": [],
+    "desc": "Soft suede sneaker with a gum-tone sole — dressed-down enough for weekends, smart enough for the office.",
+    "bullets": [
+      "Suede upper",
+      "Leather lining",
+      "Gum rubber sole",
+      "Sole height: 2.5 cm"
+    ]
+  },
+  {
+    "id": "nova-cloud-run",
+    "name": "Cloudstep Running Shoe",
+    "brand": "nova",
+    "cat": "ayakkabi",
+    "sub": "spor-kosu",
+    "gender": "unisex",
+    "price": 2299,
+    "old": 2699,
+    "rating": 4.7,
+    "reviews": 356,
+    "sold": 1980,
+    "stock": 40,
+    "material": "tekstil",
+    "heel": "duz",
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "gri",
+        "imgs": [
+          "photo-1562183241-b937e95585b6"
+        ]
+      },
+      {
+        "key": "siyah",
+        "imgs": [
+          "photo-1709258228137-19a8c193be39"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "soldout": [
+      41
+    ],
+    "desc": "A cushioned daily trainer with a breathable knit upper and responsive foam for road runs of any distance.",
+    "bullets": [
+      "Engineered knit upper",
+      "Responsive foam midsole, 8 mm drop",
+      "Reflective heel details",
+      "Weight: 260 g (size 42)"
+    ]
+  },
+  {
+    "id": "nova-sprint",
+    "name": "Sprint Lightweight Runner",
+    "brand": "nova",
+    "cat": "ayakkabi",
+    "sub": "spor-kosu",
+    "gender": "unisex",
+    "price": 1799,
+    "old": null,
+    "rating": 4.5,
+    "reviews": 241,
+    "sold": 1310,
+    "stock": 40,
+    "material": "tekstil",
+    "heel": "duz",
+    "isNew": false,
+    "fit": "narrow",
+    "colors": [
+      {
+        "key": "kirmizi",
+        "imgs": [
+          "photo-1542291026-7eec264c27ff"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "soldout": [],
+    "desc": "A light, fast shoe for tempo runs and the gym, with a snug mesh upper.",
+    "bullets": [
+      "Lightweight mesh upper",
+      "Foam midsole",
+      "Rubber pods on the outsole",
+      "Fits narrow — wide feet should size up"
+    ]
+  },
+  {
+    "id": "pera-oxford",
+    "name": "Cap-Toe Leather Oxford",
+    "brand": "pera",
+    "cat": "ayakkabi",
+    "sub": "klasik",
+    "gender": "erkek",
+    "price": 2799,
+    "old": null,
+    "rating": 4.8,
+    "reviews": 188,
+    "sold": 720,
+    "stock": 4,
+    "material": "deri",
+    "heel": "alcak",
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "siyah",
+        "imgs": [
+          "photo-1552422554-0d5af0c79fc6"
+        ]
+      },
+      {
+        "key": "kahve",
+        "imgs": [
+          "photo-1614252235316-8c857d38b5f4",
+          "photo-1614253429340-98120bd6d753"
+        ]
+      }
+    ],
+    "sizes": [
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "soldout": [
+      45
+    ],
+    "desc": "A Goodyear-style cap-toe Oxford, hand-lasted in Gedikpaşa from full-grain calf leather.",
+    "bullets": [
+      "Full-grain calf leather upper and lining",
+      "Leather sole with rubber heel",
+      "Heel height: 2.5 cm",
+      "Made in İstanbul"
+    ]
+  },
+  {
+    "id": "pera-derby",
+    "name": "Brogue Derby Shoe",
+    "brand": "pera",
+    "cat": "ayakkabi",
+    "sub": "klasik",
+    "gender": "erkek",
+    "price": 2599,
+    "old": null,
+    "rating": 4.7,
+    "reviews": 96,
+    "sold": 380,
+    "stock": 40,
+    "material": "deri",
+    "heel": "alcak",
+    "isNew": true,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "kahve",
+        "imgs": [
+          "photo-1563434649554-58f91d22ec2c"
+        ]
+      },
+      {
+        "key": "taba",
+        "imgs": [
+          "photo-1616696038562-574c18066055"
+        ]
+      }
+    ],
+    "sizes": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "soldout": [],
+    "desc": "A brogued Derby with an open lacing system — a touch roomier across the instep than an Oxford.",
+    "bullets": [
+      "Brogued leather upper",
+      "Leather lining",
+      "Rubber-injected leather sole",
+      "Heel height: 2.5 cm"
+    ]
+  },
+  {
+    "id": "pera-penny-loafer",
+    "name": "Suede Penny Loafer",
+    "brand": "pera",
+    "cat": "ayakkabi",
+    "sub": "loafer-babet",
+    "gender": "erkek",
+    "price": 2299,
+    "old": null,
+    "rating": 4.6,
+    "reviews": 74,
+    "sold": 290,
+    "stock": 40,
+    "material": "suet",
+    "heel": "alcak",
+    "isNew": false,
+    "fit": "small",
+    "colors": [
+      {
+        "key": "kahve",
+        "imgs": [
+          "photo-1576792741377-eb0f4f6d1a47"
+        ]
+      },
+      {
+        "key": "siyah",
+        "imgs": [
+          "photo-1760616172899-0681b97a2de3"
+        ]
+      }
+    ],
+    "sizes": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "soldout": [
+      44
+    ],
+    "desc": "A soft, unlined suede penny loafer that moulds to the foot after a few wears.",
+    "bullets": [
+      "Suede upper",
+      "Leather sock lining",
+      "Flexible leather sole",
+      "Runs slightly small — size up if between sizes"
+    ]
+  },
+  {
+    "id": "pera-horsebit",
+    "name": "Horsebit Suede Loafer",
+    "brand": "pera",
+    "cat": "ayakkabi",
+    "sub": "loafer-babet",
+    "gender": "kadin",
+    "price": 2199,
+    "old": 2599,
+    "rating": 4.7,
+    "reviews": 132,
+    "sold": 640,
+    "stock": 40,
+    "material": "suet",
+    "heel": "duz",
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "kahve",
+        "imgs": [
+          "photo-1676121270762-47c8d3a7b9d5"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "soldout": [],
+    "desc": "A women's suede loafer with a gold horsebit — the smart flat for workdays.",
+    "bullets": [
+      "Suede upper",
+      "Gold-tone metal hardware",
+      "Leather lining",
+      "Heel height: 1 cm"
+    ]
+  },
+  {
+    "id": "lila-ballet-flat",
+    "name": "Soft Leather Ballet Flat",
+    "brand": "lila",
+    "cat": "ayakkabi",
+    "sub": "loafer-babet",
+    "gender": "kadin",
+    "price": 1299,
+    "old": null,
+    "rating": 4.6,
+    "reviews": 210,
+    "sold": 1150,
+    "stock": 40,
+    "material": "deri",
+    "heel": "duz",
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "sari",
+        "imgs": [
+          "photo-1775297832774-9eb647970c68"
+        ]
+      },
+      {
+        "key": "siyah",
+        "imgs": [
+          "photo-1615979474401-8a6a344de5bd"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "soldout": [
+      36
+    ],
+    "desc": "A foldable ballet flat in soft nappa leather with a padded insole.",
+    "bullets": [
+      "Nappa leather upper",
+      "Padded memory-foam insole",
+      "Flexible rubber sole",
+      "Heel height: 0.5 cm"
+    ]
+  },
+  {
+    "id": "lila-stiletto",
+    "name": "Classic Stiletto Pump",
+    "brand": "lila",
+    "cat": "ayakkabi",
+    "sub": "topuklu",
+    "gender": "kadin",
+    "price": 1699,
+    "old": null,
+    "rating": 4.5,
+    "reviews": 176,
+    "sold": 890,
+    "stock": 3,
+    "material": "sentetik",
+    "heel": "yuksek",
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "beyaz",
+        "imgs": [
+          "photo-1535043934128-cf0b28d52f95"
+        ]
+      },
+      {
+        "key": "pembe",
+        "imgs": [
+          "photo-1573100925118-870b8efc799d"
+        ]
+      },
+      {
+        "key": "siyah",
+        "imgs": [
+          "photo-1596703263926-eb0762ee17e4"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "soldout": [
+      41
+    ],
+    "desc": "A pointed pump on a 9 cm stiletto, with a cushioned insole so it lasts the evening.",
+    "bullets": [
+      "Patent synthetic upper",
+      "Cushioned insole",
+      "Heel height: 9 cm",
+      "Non-slip heel tip"
+    ]
+  },
+  {
+    "id": "lila-peeptoe",
+    "name": "Peep-Toe Block Heel",
+    "brand": "lila",
+    "cat": "ayakkabi",
+    "sub": "topuklu",
+    "gender": "kadin",
+    "price": 1499,
+    "old": 1899,
+    "rating": 4.6,
+    "reviews": 143,
+    "sold": 760,
+    "stock": 40,
+    "material": "deri",
+    "heel": "orta",
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "kahve",
+        "imgs": [
+          "photo-1591884807537-0bce39888fe0"
+        ]
+      },
+      {
+        "key": "gumus",
+        "imgs": [
+          "photo-1581101767113-1677fc2beaa8"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "soldout": [],
+    "desc": "A peep-toe on a stable 6 cm block heel — easy to walk in from day to night.",
+    "bullets": [
+      "Leather upper",
+      "Heel height: 6 cm block",
+      "Padded insole",
+      "Rubber outsole"
+    ]
+  },
+  {
+    "id": "lila-wedge",
+    "name": "Suede Wedge Shoe",
+    "brand": "lila",
+    "cat": "ayakkabi",
+    "sub": "topuklu",
+    "gender": "kadin",
+    "price": 1399,
+    "old": null,
+    "rating": 4.4,
+    "reviews": 61,
+    "sold": 230,
+    "stock": 40,
+    "material": "suet",
+    "heel": "orta",
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "bordo",
+        "imgs": [
+          "photo-1562273138-f46be4ebdf33"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "soldout": [],
+    "desc": "A burgundy suede wedge with an ankle strap — the comfortable way to add height.",
+    "bullets": [
+      "Suede upper",
+      "Wedge height: 7 cm",
+      "Adjustable ankle strap",
+      "Cushioned footbed"
+    ]
+  },
+  {
+    "id": "kuzey-chelsea",
+    "name": "Leather Chelsea Boot",
+    "brand": "kuzey",
+    "cat": "ayakkabi",
+    "sub": "bot",
+    "gender": "erkek",
+    "price": 2999,
+    "old": null,
+    "rating": 4.8,
+    "reviews": 221,
+    "sold": 980,
+    "stock": 5,
+    "material": "deri",
+    "heel": "alcak",
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "kahve",
+        "imgs": [
+          "photo-1534233650908-b471f2350922"
+        ]
+      },
+      {
+        "key": "siyah",
+        "imgs": [
+          "photo-1605732440685-d0654d81aa30"
+        ]
+      }
+    ],
+    "sizes": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "soldout": [
+      40
+    ],
+    "desc": "A pull-on Chelsea boot in waxed leather with elastic side panels and a grippy rubber sole.",
+    "bullets": [
+      "Waxed full-grain leather",
+      "Elastic side gussets and pull tab",
+      "Commando rubber sole",
+      "Heel height: 3 cm"
+    ]
+  },
+  {
+    "id": "kuzey-work-boot",
+    "name": "Lace-Up Work Boot",
+    "brand": "kuzey",
+    "cat": "ayakkabi",
+    "sub": "bot",
+    "gender": "erkek",
+    "price": 3299,
+    "old": null,
+    "rating": 4.7,
+    "reviews": 138,
+    "sold": 520,
+    "stock": 40,
+    "material": "deri",
+    "heel": "alcak",
+    "isNew": false,
+    "fit": "large",
+    "colors": [
+      {
+        "key": "kahve",
+        "imgs": [
+          "photo-1608256246200-53e635b5b65f"
+        ]
+      },
+      {
+        "key": "siyah",
+        "imgs": [
+          "photo-1613673720017-56e42d90fee4"
+        ]
+      }
+    ],
+    "sizes": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "soldout": [],
+    "desc": "A rugged six-eye lace-up boot with a padded collar and a water-resistant finish.",
+    "bullets": [
+      "Water-resistant leather",
+      "Padded collar",
+      "Lug rubber sole",
+      "Runs large — consider half a size down"
+    ]
+  },
+  {
+    "id": "lila-ankle-boot",
+    "name": "Heeled Ankle Boot",
+    "brand": "lila",
+    "cat": "ayakkabi",
+    "sub": "bot",
+    "gender": "kadin",
+    "price": 2699,
+    "old": 3199,
+    "rating": 4.6,
+    "reviews": 118,
+    "sold": 610,
+    "stock": 40,
+    "material": "deri",
+    "heel": "orta",
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "kahve",
+        "imgs": [
+          "photo-1511283402428-355853756676"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "soldout": [
+      39
+    ],
+    "desc": "A leather ankle boot on a 5 cm stacked heel with an inside zip.",
+    "bullets": [
+      "Leather upper",
+      "Inside zip",
+      "Heel height: 5 cm",
+      "Rubber sole"
+    ]
+  },
+  {
+    "id": "lila-slouch-boot",
+    "name": "Slouch Leather Tall Boot",
+    "brand": "lila",
+    "cat": "ayakkabi",
+    "sub": "cizme",
+    "gender": "kadin",
+    "price": 3799,
+    "old": null,
+    "rating": 4.7,
+    "reviews": 84,
+    "sold": 300,
+    "stock": 40,
+    "material": "deri",
+    "heel": "alcak",
+    "isNew": true,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "siyah",
+        "imgs": [
+          "photo-1763661300203-aa3e2702f510"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "soldout": [],
+    "desc": "A soft slouch tall boot in black leather — wear it scrunched or pulled up.",
+    "bullets": [
+      "Soft leather upper",
+      "Shaft height: 38 cm",
+      "Heel height: 3 cm",
+      "Half-length side zip"
+    ]
+  },
+  {
+    "id": "lila-riding-boot",
+    "name": "Knee-High Riding Boot",
+    "brand": "lila",
+    "cat": "ayakkabi",
+    "sub": "cizme",
+    "gender": "kadin",
+    "price": 3499,
+    "old": null,
+    "rating": 4.6,
+    "reviews": 72,
+    "sold": 260,
+    "stock": 40,
+    "material": "deri",
+    "heel": "alcak",
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "kahve",
+        "imgs": [
+          "photo-1575425939273-46ecee6d6931"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "soldout": [
+      36
+    ],
+    "desc": "A classic knee-high riding boot with a clean, straight shaft.",
+    "bullets": [
+      "Leather upper",
+      "Shaft height: 40 cm",
+      "Full-length inside zip",
+      "Heel height: 3 cm"
+    ]
+  },
+  {
+    "id": "kuzey-ridge-hiker",
+    "name": "Ridge Waterproof Hiking Boot",
+    "brand": "kuzey",
+    "cat": "ayakkabi",
+    "sub": "outdoor",
+    "gender": "erkek",
+    "price": 3599,
+    "old": null,
+    "rating": 4.9,
+    "reviews": 164,
+    "sold": 540,
+    "stock": 40,
+    "material": "deri",
+    "heel": "alcak",
+    "isNew": true,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "kahve",
+        "imgs": [
+          "photo-1600100315778-850119b19220",
+          "photo-1600100315760-ac46b65f6fdd"
+        ]
+      }
+    ],
+    "sizes": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "soldout": [],
+    "desc": "A waterproof leather hiker with a membrane lining and deep lugs for rocky trails.",
+    "bullets": [
+      "Waterproof leather with membrane",
+      "Deep-lug rubber outsole",
+      "Padded ankle collar",
+      "Weight: 610 g (size 42)"
+    ]
+  },
+  {
+    "id": "kuzey-trail-hiker",
+    "name": "Trail Leather Hiker",
+    "brand": "kuzey",
+    "cat": "ayakkabi",
+    "sub": "outdoor",
+    "gender": "unisex",
+    "price": 2899,
+    "old": null,
+    "rating": 4.7,
+    "reviews": 97,
+    "sold": 330,
+    "stock": 40,
+    "material": "deri",
+    "heel": "alcak",
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "kahve",
+        "imgs": [
+          "photo-1606036525923-525fa3b35465"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "soldout": [],
+    "desc": "A lighter mid-cut hiker for day walks and city winters.",
+    "bullets": [
+      "Leather upper",
+      "Mid-cut ankle support",
+      "Rubber outsole",
+      "Removable insole"
+    ]
+  },
+  {
+    "id": "lila-strappy-sandal",
+    "name": "Strappy Leather Sandal",
+    "brand": "lila",
+    "cat": "ayakkabi",
+    "sub": "sandalet",
+    "gender": "kadin",
+    "price": 999,
+    "old": null,
+    "rating": 4.5,
+    "reviews": 154,
+    "sold": 870,
+    "stock": 40,
+    "material": "deri",
+    "heel": "duz",
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "siyah",
+        "imgs": [
+          "photo-1596523027665-9da35ced2388"
+        ]
+      },
+      {
+        "key": "taba",
+        "imgs": [
+          "photo-1627388484741-74dcc56ec343"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "soldout": [],
+    "desc": "A flat leather sandal with slim crossover straps and an adjustable ankle buckle.",
+    "bullets": [
+      "Leather straps",
+      "Cushioned footbed",
+      "Adjustable buckle",
+      "Heel height: 1 cm"
+    ]
+  },
+  {
+    "id": "adimla-two-strap",
+    "name": "Two-Strap Leather Sandal",
+    "brand": "adimla",
+    "cat": "ayakkabi",
+    "sub": "sandalet",
+    "gender": "erkek",
+    "price": 1099,
+    "old": null,
+    "rating": 4.6,
+    "reviews": 88,
+    "sold": 410,
+    "stock": 40,
+    "material": "deri",
+    "heel": "duz",
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "kahve",
+        "imgs": [
+          "photo-1585120824848-8a5cd41493d2"
+        ]
+      },
+      {
+        "key": "taba",
+        "imgs": [
+          "photo-1591620460030-0ab8f583dc5b"
+        ]
+      }
+    ],
+    "sizes": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "soldout": [],
+    "desc": "A two-strap sandal with a contoured cork footbed that shapes to your foot.",
+    "bullets": [
+      "Leather straps",
+      "Contoured cork footbed",
+      "Adjustable buckles",
+      "EVA outsole"
+    ]
+  },
+  {
+    "id": "adimla-comfort-slide",
+    "name": "Comfort Slide",
+    "brand": "adimla",
+    "cat": "ayakkabi",
+    "sub": "terlik",
+    "gender": "unisex",
+    "price": 449,
+    "old": null,
+    "rating": 4.5,
+    "reviews": 302,
+    "sold": 2280,
+    "stock": 40,
+    "material": "sentetik",
+    "heel": "duz",
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "gri",
+        "imgs": [
+          "photo-1603487742131-4160ec999306"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "soldout": [],
+    "desc": "A soft-foam slide for home, pool and quick errands.",
+    "bullets": [
+      "One-piece soft foam",
+      "Water-friendly",
+      "Textured footbed",
+      "Non-slip sole"
+    ]
+  },
+  {
+    "id": "lila-house-slipper",
+    "name": "Plush House Slipper",
+    "brand": "lila",
+    "cat": "ayakkabi",
+    "sub": "terlik",
+    "gender": "kadin",
+    "price": 349,
+    "old": null,
+    "rating": 4.7,
+    "reviews": 245,
+    "sold": 1640,
+    "stock": 40,
+    "material": "tekstil",
+    "heel": "duz",
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "beyaz",
+        "imgs": [
+          "photo-1543420629-5350879dd4cd"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "soldout": [],
+    "desc": "A warm, plush slipper with a memory-foam footbed.",
+    "bullets": [
+      "Plush textile upper",
+      "Memory-foam footbed",
+      "Non-slip sole",
+      "Machine washable"
+    ]
+  },
+  {
+    "id": "lila-flip-flop",
+    "name": "Striped Beach Flip-Flop",
+    "brand": "lila",
+    "cat": "ayakkabi",
+    "sub": "terlik",
+    "gender": "kadin",
+    "price": 249,
+    "old": null,
+    "rating": 4.3,
+    "reviews": 119,
+    "sold": 1320,
+    "stock": 40,
+    "material": "sentetik",
+    "heel": "duz",
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "pembe",
+        "imgs": [
+          "photo-1601233216647-4fb22eb08425"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "soldout": [],
+    "desc": "A lightweight striped flip-flop for the beach and pool.",
+    "bullets": [
+      "Rubber footbed",
+      "Soft toe post",
+      "Quick-drying",
+      "Weight: 120 g"
+    ]
+  },
+  {
+    "id": "minik-velcro-sneaker",
+    "name": "Kids Velcro Sneaker",
+    "brand": "minik",
+    "cat": "ayakkabi",
+    "sub": "sneaker",
+    "gender": "cocuk",
+    "price": 899,
+    "old": null,
+    "rating": 4.9,
+    "reviews": 176,
+    "sold": 1210,
+    "stock": 40,
+    "material": "tekstil",
+    "heel": "duz",
+    "isNew": true,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "mavi",
+        "imgs": [
+          "photo-1678192568478-9488ee55def6",
+          "photo-1678192569393-c7aff066e5bd",
+          "photo-1678192568444-78b428b7cd1a",
+          "photo-1678192568817-cc15aa57f9c2"
+        ]
+      }
+    ],
+    "sizes": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34
+    ],
+    "soldout": [
+      26
+    ],
+    "desc": "An easy on-off velcro sneaker with a flexible, non-slip sole for active kids.",
+    "bullets": [
+      "Breathable textile upper",
+      "Double velcro strap",
+      "Flexible non-slip sole",
+      "Removable insole"
+    ]
+  },
+  {
+    "id": "minik-summer-sandal",
+    "name": "Kids Summer Sandal",
+    "brand": "minik",
+    "cat": "ayakkabi",
+    "sub": "sandalet",
+    "gender": "cocuk",
+    "price": 599,
+    "old": null,
+    "rating": 4.7,
+    "reviews": 64,
+    "sold": 380,
+    "stock": 40,
+    "material": "sentetik",
+    "heel": "duz",
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "desenli",
+        "imgs": [
+          "photo-1742390671765-c87aaed67ad8"
+        ]
+      }
+    ],
+    "sizes": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34
+    ],
+    "soldout": [],
+    "desc": "A colourful, water-friendly sandal with a closed toe to protect little feet.",
+    "bullets": [
+      "Water-friendly synthetic",
+      "Closed-toe protection",
+      "Velcro strap",
+      "Soft footbed"
+    ]
+  },
+  {
+    "id": "minik-everyday",
+    "name": "Kids Everyday Shoe",
+    "brand": "minik",
+    "cat": "ayakkabi",
+    "sub": "gunluk",
+    "gender": "cocuk",
+    "price": 749,
+    "old": null,
+    "rating": 4.8,
+    "reviews": 52,
+    "sold": 260,
+    "stock": 40,
+    "material": "sentetik",
+    "heel": "duz",
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "bej",
+        "imgs": [
+          "photo-1552912276-56ef47874741"
+        ]
+      }
+    ],
+    "sizes": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34
+    ],
+    "soldout": [],
+    "desc": "A light slip-on for school and play, with a padded collar.",
+    "bullets": [
+      "Lightweight upper",
+      "Padded collar",
+      "Flexible rubber sole",
+      "Easy slip-on"
+    ]
+  },
+  {
+    "id": "ada-velvet-lipstick",
+    "name": "Velvet Matte Lipstick",
+    "brand": "ada",
+    "cat": "guzellik",
+    "sub": "makyaj",
+    "gender": "kadin",
+    "price": 349,
+    "old": null,
+    "rating": 4.6,
+    "reviews": 318,
+    "sold": 2900,
+    "stock": 40,
+    "material": null,
+    "heel": null,
+    "isNew": false,
+    "fit": null,
+    "colors": [
+      {
+        "key": "kirmizi",
+        "imgs": [
+          "photo-1586495777744-4413f21062fa"
+        ]
+      },
+      {
+        "key": "bordo",
+        "imgs": [
+          "photo-1626895872564-b691b6877b83"
+        ]
+      }
+    ],
+    "sizes": [],
+    "soldout": [],
+    "desc": "A long-wear matte lipstick that stays comfortable, enriched with vitamin E.",
+    "bullets": [
+      "Long-wear matte finish",
+      "Vitamin E enriched",
+      "Not tested on animals",
+      "3.5 g"
+    ]
+  },
+  {
+    "id": "ada-lip-set",
+    "name": "Lipstick Set — 5 Shades",
+    "brand": "ada",
+    "cat": "guzellik",
+    "sub": "makyaj",
+    "gender": "kadin",
+    "price": 899,
+    "old": 1199,
+    "rating": 4.7,
+    "reviews": 204,
+    "sold": 1450,
+    "stock": 40,
+    "material": null,
+    "heel": null,
+    "isNew": false,
+    "fit": null,
+    "colors": [
+      {
+        "key": "desenli",
+        "imgs": [
+          "photo-1571646034647-52e6ea84b28c",
+          "photo-1631214499500-2e34edcaccfe"
+        ]
+      }
+    ],
+    "sizes": [],
+    "soldout": [],
+    "desc": "Five full-size lipsticks from nude to red — one set for every look.",
+    "bullets": [
+      "5 full-size shades",
+      "Creamy satin finish",
+      "Not tested on animals",
+      "5 × 3.5 g"
+    ]
+  },
+  {
+    "id": "ada-brush-set",
+    "name": "Pro Makeup Brush Set",
+    "brand": "ada",
+    "cat": "guzellik",
+    "sub": "makyaj",
+    "gender": "unisex",
+    "price": 599,
+    "old": null,
+    "rating": 4.5,
+    "reviews": 133,
+    "sold": 780,
+    "stock": 40,
+    "material": null,
+    "heel": null,
+    "isNew": false,
+    "fit": null,
+    "colors": [
+      {
+        "key": "pembe",
+        "imgs": [
+          "photo-1596462502278-27bfdc403348"
+        ]
+      }
+    ],
+    "sizes": [],
+    "soldout": [],
+    "desc": "Eight soft synthetic brushes for face and eyes, with a travel pouch.",
+    "bullets": [
+      "8 synthetic-fibre brushes",
+      "Vegan",
+      "Travel pouch included",
+      "Easy to wash"
+    ]
+  },
+  {
+    "id": "ada-vitc-serum",
+    "name": "Vitamin C Brightening Serum 30ml",
+    "brand": "ada",
+    "cat": "guzellik",
+    "sub": "cilt-bakimi",
+    "gender": "unisex",
+    "price": 549,
+    "old": null,
+    "rating": 4.7,
+    "reviews": 412,
+    "sold": 3100,
+    "stock": 40,
+    "material": null,
+    "heel": null,
+    "isNew": true,
+    "fit": null,
+    "colors": [
+      {
+        "key": "siyah",
+        "imgs": [
+          "photo-1620916297397-a4a5402a3c6c"
+        ]
+      }
+    ],
+    "sizes": [],
+    "soldout": [],
+    "desc": "A 15% vitamin C serum that evens tone and brightens with daily use.",
+    "bullets": [
+      "15% stabilised vitamin C",
+      "Fragrance-free",
+      "Dermatologically tested",
+      "30 ml"
+    ]
+  },
+  {
+    "id": "ada-body-lotion",
+    "name": "Daily Body Lotion 250ml",
+    "brand": "ada",
+    "cat": "guzellik",
+    "sub": "vucut-sac",
+    "gender": "unisex",
+    "price": 299,
+    "old": null,
+    "rating": 4.6,
+    "reviews": 187,
+    "sold": 2050,
+    "stock": 40,
+    "material": null,
+    "heel": null,
+    "isNew": false,
+    "fit": null,
+    "colors": [
+      {
+        "key": "beyaz",
+        "imgs": [
+          "photo-1620916566398-39f1143ab7be"
+        ]
+      }
+    ],
+    "sizes": [],
+    "soldout": [],
+    "desc": "A light, fast-absorbing body lotion with shea butter and glycerin.",
+    "bullets": [
+      "Shea butter + glycerin",
+      "Non-greasy finish",
+      "Dermatologically tested",
+      "250 ml"
+    ]
+  },
+  {
+    "id": "esans-amber-edp",
+    "name": "Amber Wood Eau de Parfum 50ml",
+    "brand": "esans",
+    "cat": "guzellik",
+    "sub": "parfum",
+    "gender": "unisex",
+    "price": 1499,
+    "old": null,
+    "rating": 4.8,
+    "reviews": 96,
+    "sold": 420,
+    "stock": 2,
+    "material": null,
+    "heel": null,
+    "isNew": false,
+    "fit": null,
+    "colors": [
+      {
+        "key": "beyaz",
+        "imgs": [
+          "photo-1458538977777-0549b2370168"
+        ]
+      }
+    ],
+    "sizes": [],
+    "soldout": [],
+    "desc": "Warm amber, sandalwood and a trace of cedar — an evening scent that lasts.",
+    "bullets": [
+      "Eau de parfum, 50 ml",
+      "Notes: amber, sandalwood, cedar",
+      "Lasts 8+ hours",
+      "Blended in İstanbul"
+    ]
+  },
+  {
+    "id": "esans-rose-edp",
+    "name": "Rose Petal Eau de Parfum 50ml",
+    "brand": "esans",
+    "cat": "guzellik",
+    "sub": "parfum",
+    "gender": "kadin",
+    "price": 1299,
+    "old": null,
+    "rating": 4.7,
+    "reviews": 71,
+    "sold": 310,
+    "stock": 40,
+    "material": null,
+    "heel": null,
+    "isNew": true,
+    "fit": null,
+    "colors": [
+      {
+        "key": "pembe",
+        "imgs": [
+          "photo-1595425959632-34f2822322ce"
+        ]
+      }
+    ],
+    "sizes": [],
+    "soldout": [],
+    "desc": "Fresh Isparta rose over soft musk — light enough for every day.",
+    "bullets": [
+      "Eau de parfum, 50 ml",
+      "Notes: Isparta rose, pink pepper, musk",
+      "Lasts 6+ hours",
+      "Blended in İstanbul"
+    ]
+  },
+  {
+    "id": "modaist-cotton-tee",
+    "name": "Essential Cotton T-Shirt",
+    "brand": "modaist",
+    "cat": "giyim",
+    "sub": "ust-giyim",
+    "gender": "unisex",
+    "price": 399,
+    "old": null,
+    "rating": 4.5,
+    "reviews": 530,
+    "sold": 4200,
+    "stock": 40,
+    "material": "pamuk",
+    "heel": null,
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "beyaz",
+        "imgs": [
+          "photo-1581655353564-df123a1eb820"
+        ]
+      },
+      {
+        "key": "siyah",
+        "imgs": [
+          "photo-1583743814966-8936f5b7be1a"
+        ]
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "soldout": [
+      "XS"
+    ],
+    "desc": "A heavyweight cotton crew-neck tee with a relaxed fit.",
+    "bullets": [
+      "100% cotton, 200 g/m²",
+      "Relaxed fit",
+      "Pre-shrunk",
+      "Machine wash at 30°C"
+    ]
+  },
+  {
+    "id": "modaist-hoodie",
+    "name": "Relaxed Fit Hoodie",
+    "brand": "modaist",
+    "cat": "giyim",
+    "sub": "ust-giyim",
+    "gender": "unisex",
+    "price": 899,
+    "old": null,
+    "rating": 4.6,
+    "reviews": 214,
+    "sold": 1300,
+    "stock": 40,
+    "material": "pamuk",
+    "heel": null,
+    "isNew": false,
+    "fit": "large",
+    "colors": [
+      {
+        "key": "gri",
+        "imgs": [
+          "photo-1556821840-3a63f95609a7"
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "soldout": [],
+    "desc": "A soft brushed-fleece hoodie with a kangaroo pocket.",
+    "bullets": [
+      "80% cotton, 20% polyester",
+      "Brushed fleece inside",
+      "Kangaroo pocket",
+      "Oversized — size down for a regular fit"
+    ]
+  },
+  {
+    "id": "modaist-straight-jeans",
+    "name": "Straight Leg Jeans",
+    "brand": "modaist",
+    "cat": "giyim",
+    "sub": "alt-giyim",
+    "gender": "erkek",
+    "price": 1099,
+    "old": null,
+    "rating": 4.4,
+    "reviews": 176,
+    "sold": 980,
+    "stock": 40,
+    "material": "denim",
+    "heel": null,
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "mavi",
+        "imgs": [
+          "photo-1714143136372-ddaf8b606da7"
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "soldout": [
+      "XXL"
+    ],
+    "desc": "A mid-rise straight-leg jean in rigid cotton denim.",
+    "bullets": [
+      "100% cotton denim",
+      "Mid rise, straight leg",
+      "Five-pocket styling",
+      "Inside leg: 82 cm (M)"
+    ]
+  },
+  {
+    "id": "modaist-denim-jacket",
+    "name": "Classic Denim Jacket",
+    "brand": "modaist",
+    "cat": "giyim",
+    "sub": "dis-giyim",
+    "gender": "unisex",
+    "price": 1499,
+    "old": null,
+    "rating": 4.6,
+    "reviews": 122,
+    "sold": 640,
+    "stock": 40,
+    "material": "denim",
+    "heel": null,
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "mavi",
+        "imgs": [
+          "photo-1611312449408-fcece27cdbb7",
+          "photo-1580644228275-2b826dbec5bf"
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "soldout": [],
+    "desc": "The trucker-style denim jacket with button chest pockets.",
+    "bullets": [
+      "100% cotton denim",
+      "Button front",
+      "Two chest pockets",
+      "Regular fit"
+    ]
+  },
+  {
+    "id": "modaist-summer-dress",
+    "name": "Sleeveless Summer Dress",
+    "brand": "modaist",
+    "cat": "giyim",
+    "sub": "elbise",
+    "gender": "kadin",
+    "price": 999,
+    "old": null,
+    "rating": 4.5,
+    "reviews": 98,
+    "sold": 470,
+    "stock": 40,
+    "material": "keten",
+    "heel": null,
+    "isNew": true,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "mavi",
+        "imgs": [
+          "photo-1613966570650-add3cf83aa83"
+        ]
+      },
+      {
+        "key": "desenli",
+        "imgs": [
+          "photo-1602303894456-398ce544d90b"
+        ]
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "soldout": [],
+    "desc": "A breezy sleeveless midi dress in a linen blend.",
+    "bullets": [
+      "55% linen, 45% viscose",
+      "Midi length",
+      "Side pockets",
+      "Machine wash at 30°C"
+    ]
+  },
+  {
+    "id": "pera-top-handle",
+    "name": "Leather Top-Handle Bag",
+    "brand": "pera",
+    "cat": "giyim",
+    "sub": "aksesuar",
+    "gender": "kadin",
+    "price": 2499,
+    "old": null,
+    "rating": 4.8,
+    "reviews": 87,
+    "sold": 350,
+    "stock": 40,
+    "material": "deri",
+    "heel": null,
+    "isNew": false,
+    "fit": null,
+    "colors": [
+      {
+        "key": "kahve",
+        "imgs": [
+          "photo-1590874103328-eac38a683ce7"
+        ]
+      },
+      {
+        "key": "kirmizi",
+        "imgs": [
+          "photo-1584917865442-de89df76afd3"
+        ]
+      }
+    ],
+    "sizes": [],
+    "soldout": [],
+    "desc": "A structured top-handle bag in full-grain leather with a detachable shoulder strap.",
+    "bullets": [
+      "Full-grain leather",
+      "Detachable shoulder strap",
+      "Zip pocket inside",
+      "28 × 20 × 11 cm"
+    ]
+  },
+  {
+    "id": "pera-satchel",
+    "name": "Grey Leather Satchel",
+    "brand": "pera",
+    "cat": "giyim",
+    "sub": "aksesuar",
+    "gender": "kadin",
+    "price": 2199,
+    "old": null,
+    "rating": 4.6,
+    "reviews": 45,
+    "sold": 190,
+    "stock": 40,
+    "material": "deri",
+    "heel": null,
+    "isNew": false,
+    "fit": null,
+    "colors": [
+      {
+        "key": "gri",
+        "imgs": [
+          "photo-1605733513597-a8f8341084e6"
+        ]
+      }
+    ],
+    "sizes": [],
+    "soldout": [],
+    "desc": "A soft leather satchel with gold-tone buckles and room for a 13\" laptop.",
+    "bullets": [
+      "Full-grain leather",
+      "Fits a 13\" laptop",
+      "Gold-tone buckles",
+      "34 × 26 × 10 cm"
+    ]
+  },
+  {
+    "id": "modaist-linen-scarf",
+    "name": "Linen Scarf",
+    "brand": "modaist",
+    "cat": "giyim",
+    "sub": "aksesuar",
+    "gender": "kadin",
+    "price": 449,
+    "old": null,
+    "rating": 4.7,
+    "reviews": 66,
+    "sold": 520,
+    "stock": 40,
+    "material": "keten",
+    "heel": null,
+    "isNew": false,
+    "fit": null,
+    "colors": [
+      {
+        "key": "bej",
+        "imgs": [
+          "photo-1445205170230-053b83016050"
+        ]
+      }
+    ],
+    "sizes": [],
+    "soldout": [],
+    "desc": "A lightweight woven linen scarf that works in every season.",
+    "bullets": [
+      "100% linen",
+      "70 × 180 cm",
+      "Hand-finished fringe",
+      "Hand wash cold"
+    ]
+  },
+  {
+    "id": "adimla-court-classic",
+    "name": "Court Classic Sneaker",
+    "brand": "adimla",
+    "cat": "ayakkabi",
+    "sub": "sneaker",
+    "gender": "unisex",
+    "price": 1599,
+    "old": 1899,
+    "rating": 4.6,
+    "reviews": 210,
+    "sold": 920,
+    "stock": 40,
+    "material": "deri",
+    "heel": "duz",
+    "isNew": true,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "beyaz",
+        "imgs": [
+          "photo-1549298916-b41d501d3772"
+        ]
+      },
+      {
+        "key": "siyah",
+        "imgs": [
+          "photo-1606107557195-0e29a4b5b4aa"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ],
+    "soldout": [],
+    "desc": "Clean court sneaker with a leather upper.",
+    "bullets": [
+      "Leather upper",
+      "Rubber cupsole",
+      "Padded collar"
+    ]
+  },
+  {
+    "id": "adimla-knit-runner",
+    "name": "Knit Daily Runner",
+    "brand": "adimla",
+    "cat": "ayakkabi",
+    "sub": "spor-kosu",
+    "gender": "unisex",
+    "price": 1499,
+    "old": null,
+    "rating": 4.5,
+    "reviews": 154,
+    "sold": 680,
+    "stock": 40,
+    "material": "tekstil",
+    "heel": "duz",
+    "isNew": true,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "gri",
+        "imgs": [
+          "photo-1551107696-a4b0c5a0d9a2"
+        ]
+      },
+      {
+        "key": "mavi",
+        "imgs": [
+          "photo-1539185441755-769473a23570"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "soldout": [
+      45
+    ],
+    "desc": "Breathable knit runner for everyday miles.",
+    "bullets": [
+      "Knit upper",
+      "Foam midsole",
+      "Lightweight"
+    ]
+  },
+  {
+    "id": "nova-trail-foam",
+    "name": "Trail Foam Trainer",
+    "brand": "nova",
+    "cat": "ayakkabi",
+    "sub": "spor-kosu",
+    "gender": "unisex",
+    "price": 2199,
+    "old": 2499,
+    "rating": 4.7,
+    "reviews": 188,
+    "sold": 540,
+    "stock": 40,
+    "material": "tekstil",
+    "heel": "duz",
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "yesil",
+        "imgs": [
+          "photo-1606107557195-0e29a4b5b4aa"
+        ]
+      },
+      {
+        "key": "siyah",
+        "imgs": [
+          "photo-1542291026-7eec264c27ff"
+        ]
+      }
+    ],
+    "sizes": [
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "soldout": [],
+    "desc": "Cushioned trainer for road and light trail.",
+    "bullets": [
+      "Foam midsole",
+      "Mesh upper",
+      "Grippy outsole"
+    ]
+  },
+  {
+    "id": "pera-monk-strap",
+    "name": "Double Monk Strap",
+    "brand": "pera",
+    "cat": "ayakkabi",
+    "sub": "klasik",
+    "gender": "erkek",
+    "price": 3199,
+    "old": null,
+    "rating": 4.8,
+    "reviews": 72,
+    "sold": 210,
+    "stock": 18,
+    "material": "deri",
+    "heel": "alcak",
+    "isNew": true,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "siyah",
+        "imgs": [
+          "photo-1614253429340-98120bd6d753"
+        ]
+      },
+      {
+        "key": "kahve",
+        "imgs": [
+          "photo-1614252235316-8c857d38b5f4"
+        ]
+      }
+    ],
+    "sizes": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "soldout": [],
+    "desc": "Hand-finished double monk in calf leather.",
+    "bullets": [
+      "Calf leather",
+      "Leather sole",
+      "Made in İstanbul"
+    ]
+  },
+  {
+    "id": "pera-wingtip",
+    "name": "Wingtip Oxford",
+    "brand": "pera",
+    "cat": "ayakkabi",
+    "sub": "klasik",
+    "gender": "erkek",
+    "price": 2899,
+    "old": 3299,
+    "rating": 4.7,
+    "reviews": 95,
+    "sold": 340,
+    "stock": 22,
+    "material": "deri",
+    "heel": "alcak",
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "kahve",
+        "imgs": [
+          "photo-1563434649554-58f91d22ec2c"
+        ]
+      }
+    ],
+    "sizes": [
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "soldout": [
+      39
+    ],
+    "desc": "Brogued wingtip Oxford for formal days.",
+    "bullets": [
+      "Full-grain leather",
+      "Goodyear-style sole",
+      "Heel 2.5 cm"
+    ]
+  },
+  {
+    "id": "lila-mule-heel",
+    "name": "Suede Mule Heel",
+    "brand": "lila",
+    "cat": "ayakkabi",
+    "sub": "topuklu",
+    "gender": "kadin",
+    "price": 1399,
+    "old": 1699,
+    "rating": 4.5,
+    "reviews": 128,
+    "sold": 450,
+    "stock": 30,
+    "material": "suet",
+    "heel": "orta",
+    "isNew": true,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "bej",
+        "imgs": [
+          "photo-1518049362265-d5b2a6467637"
+        ]
+      },
+      {
+        "key": "siyah",
+        "imgs": [
+          "photo-1518049362265-d5b2a6467637"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "soldout": [],
+    "desc": "Easy slip-on mule on a mid heel.",
+    "bullets": [
+      "Suede upper",
+      "Cushioned insole",
+      "Heel 6 cm"
+    ]
+  },
+  {
+    "id": "lila-mary-jane",
+    "name": "Mary Jane Flat",
+    "brand": "lila",
+    "cat": "ayakkabi",
+    "sub": "loafer-babet",
+    "gender": "kadin",
+    "price": 1199,
+    "old": null,
+    "rating": 4.6,
+    "reviews": 167,
+    "sold": 610,
+    "stock": 35,
+    "material": "deri",
+    "heel": "duz",
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "siyah",
+        "imgs": [
+          "photo-1576792741377-eb0f4f6d1a47"
+        ]
+      },
+      {
+        "key": "kirmizi",
+        "imgs": [
+          "photo-1576792741377-eb0f4f6d1a47"
+        ]
+      }
+    ],
+    "sizes": [
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "soldout": [
+      35
+    ],
+    "desc": "Soft leather Mary Jane with buckle strap.",
+    "bullets": [
+      "Nappa leather",
+      "Buckle strap",
+      "Flexible sole"
+    ]
+  },
+  {
+    "id": "kuzey-desert-boot",
+    "name": "Suede Desert Boot",
+    "brand": "kuzey",
+    "cat": "ayakkabi",
+    "sub": "bot",
+    "gender": "erkek",
+    "price": 2499,
+    "old": null,
+    "rating": 4.6,
+    "reviews": 110,
+    "sold": 390,
+    "stock": 28,
+    "material": "suet",
+    "heel": "alcak",
+    "isNew": true,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "taba",
+        "imgs": [
+          "photo-1608256246200-53e635b5b65f"
+        ]
+      },
+      {
+        "key": "kahve",
+        "imgs": [
+          "photo-1520639888713-7851133b1ed0"
+        ]
+      }
+    ],
+    "sizes": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "soldout": [],
+    "desc": "Crepe-sole desert boot in soft suede.",
+    "bullets": [
+      "Suede upper",
+      "Crepe sole",
+      "Two-eye lace"
+    ]
+  },
+  {
+    "id": "lila-knee-suede",
+    "name": "Suede Knee Boot",
+    "brand": "lila",
+    "cat": "ayakkabi",
+    "sub": "cizme",
+    "gender": "kadin",
+    "price": 3599,
+    "old": 3999,
+    "rating": 4.7,
+    "reviews": 84,
+    "sold": 260,
+    "stock": 16,
+    "material": "suet",
+    "heel": "orta",
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "siyah",
+        "imgs": [
+          "photo-1518049362265-d5b2a6467637"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "soldout": [
+      41
+    ],
+    "desc": "Tall suede boot with a mid stacked heel.",
+    "bullets": [
+      "Suede shaft",
+      "Inside zip",
+      "Heel 5 cm"
+    ]
+  },
+  {
+    "id": "adimla-espadrille",
+    "name": "Canvas Espadrille",
+    "brand": "adimla",
+    "cat": "ayakkabi",
+    "sub": "sandalet",
+    "gender": "unisex",
+    "price": 799,
+    "old": null,
+    "rating": 4.4,
+    "reviews": 96,
+    "sold": 520,
+    "stock": 50,
+    "material": "kanvas",
+    "heel": "duz",
+    "isNew": true,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "bej",
+        "imgs": [
+          "photo-1603487742131-4160ec999306"
+        ]
+      },
+      {
+        "key": "lacivert",
+        "imgs": [
+          "photo-1560769629-975ec94e6a86"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ],
+    "soldout": [],
+    "desc": "Summer espadrille with jute wrap.",
+    "bullets": [
+      "Canvas upper",
+      "Jute sole",
+      "Easy slip-on"
+    ]
+  },
+  {
+    "id": "ada-glow-palette",
+    "name": "Glow Cheek Palette",
+    "brand": "ada",
+    "cat": "guzellik",
+    "sub": "makyaj",
+    "gender": "kadin",
+    "price": 649,
+    "old": 799,
+    "rating": 4.6,
+    "reviews": 240,
+    "sold": 1100,
+    "stock": 60,
+    "material": null,
+    "heel": null,
+    "isNew": true,
+    "fit": null,
+    "colors": [
+      {
+        "key": "pembe",
+        "imgs": [
+          "photo-1596462502278-27bfdc403348"
+        ]
+      },
+      {
+        "key": "desenli",
+        "imgs": [
+          "photo-1512496015851-a90fb38ba796"
+        ]
+      }
+    ],
+    "sizes": [],
+    "soldout": [],
+    "desc": "Four blush and highlight shades in one compact.",
+    "bullets": [
+      "4 shades",
+      "Buildable",
+      "Travel compact"
+    ]
+  },
+  {
+    "id": "ada-hydrating-mist",
+    "name": "Hydrating Face Mist 100ml",
+    "brand": "ada",
+    "cat": "guzellik",
+    "sub": "cilt-bakimi",
+    "gender": "unisex",
+    "price": 399,
+    "old": null,
+    "rating": 4.5,
+    "reviews": 180,
+    "sold": 870,
+    "stock": 70,
+    "material": null,
+    "heel": null,
+    "isNew": false,
+    "fit": null,
+    "colors": [
+      {
+        "key": "beyaz",
+        "imgs": [
+          "photo-1620916297397-a4a5402a3c6c"
+        ]
+      }
+    ],
+    "sizes": [],
+    "soldout": [],
+    "desc": "Fine mist with rose water and glycerin.",
+    "bullets": [
+      "100 ml",
+      "Alcohol-free",
+      "Travel friendly"
+    ]
+  },
+  {
+    "id": "esans-cedar-edt",
+    "name": "Cedar Grove Eau de Toilette 50ml",
+    "brand": "esans",
+    "cat": "guzellik",
+    "sub": "parfum",
+    "gender": "unisex",
+    "price": 1099,
+    "old": 1299,
+    "rating": 4.6,
+    "reviews": 64,
+    "sold": 280,
+    "stock": 25,
+    "material": null,
+    "heel": null,
+    "isNew": true,
+    "fit": null,
+    "colors": [
+      {
+        "key": "yesil",
+        "imgs": [
+          "photo-1541643600914-78b084683601"
+        ]
+      }
+    ],
+    "sizes": [],
+    "soldout": [],
+    "desc": "Fresh cedar and citrus for daytime.",
+    "bullets": [
+      "50 ml",
+      "Day scent",
+      "Blended in İstanbul"
+    ]
+  },
+  {
+    "id": "modaist-linen-shirt",
+    "name": "Relaxed Linen Shirt",
+    "brand": "modaist",
+    "cat": "giyim",
+    "sub": "ust-giyim",
+    "gender": "unisex",
+    "price": 899,
+    "old": null,
+    "rating": 4.5,
+    "reviews": 142,
+    "sold": 760,
+    "stock": 45,
+    "material": "keten",
+    "heel": null,
+    "isNew": true,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "beyaz",
+        "imgs": [
+          "photo-1596755094514-f87e34085b2c"
+        ]
+      },
+      {
+        "key": "mavi",
+        "imgs": [
+          "photo-1602810318383-e386cc2a3ccf"
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "soldout": [],
+    "desc": "Breathable linen shirt with a relaxed cut.",
+    "bullets": [
+      "Linen blend",
+      "Relaxed fit",
+      "Machine wash"
+    ]
+  },
+  {
+    "id": "modaist-wide-pants",
+    "name": "Wide Leg Trousers",
+    "brand": "modaist",
+    "cat": "giyim",
+    "sub": "alt-giyim",
+    "gender": "kadin",
+    "price": 1199,
+    "old": 1499,
+    "rating": 4.6,
+    "reviews": 98,
+    "sold": 410,
+    "stock": 32,
+    "material": "pamuk",
+    "heel": null,
+    "isNew": false,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "siyah",
+        "imgs": [
+          "photo-1594633312681-425c7b97ccd1"
+        ]
+      },
+      {
+        "key": "bej",
+        "imgs": [
+          "photo-1594633312681-425c7b97ccd1"
+        ]
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "soldout": [
+      "XS"
+    ],
+    "desc": "High-rise wide-leg trousers in soft cotton.",
+    "bullets": [
+      "High rise",
+      "Side pockets",
+      "Easy care"
+    ]
+  },
+  {
+    "id": "modaist-trench",
+    "name": "Classic Trench Coat",
+    "brand": "modaist",
+    "cat": "giyim",
+    "sub": "dis-giyim",
+    "gender": "unisex",
+    "price": 2799,
+    "old": 3299,
+    "rating": 4.7,
+    "reviews": 76,
+    "sold": 190,
+    "stock": 14,
+    "material": "pamuk",
+    "heel": null,
+    "isNew": true,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "bej",
+        "imgs": [
+          "photo-1544022613-e87ca75a784a"
+        ]
+      },
+      {
+        "key": "siyah",
+        "imgs": [
+          "photo-1539533018447-63fcce2678e3"
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "soldout": [],
+    "desc": "Double-breasted trench for transitional weather.",
+    "bullets": [
+      "Belted waist",
+      "Storm flap",
+      "Water-resistant"
+    ]
+  },
+  {
+    "id": "pera-mini-crossbody",
+    "name": "Mini Leather Crossbody",
+    "brand": "pera",
+    "cat": "giyim",
+    "sub": "aksesuar",
+    "gender": "kadin",
+    "price": 1799,
+    "old": null,
+    "rating": 4.8,
+    "reviews": 112,
+    "sold": 430,
+    "stock": 20,
+    "material": "deri",
+    "heel": null,
+    "isNew": false,
+    "fit": null,
+    "colors": [
+      {
+        "key": "siyah",
+        "imgs": [
+          "photo-1548036328-c9fa89d128fa"
+        ]
+      },
+      {
+        "key": "bordo",
+        "imgs": [
+          "photo-1590874103328-eac38a683ce7"
+        ]
+      }
+    ],
+    "sizes": [],
+    "soldout": [],
+    "desc": "Compact crossbody in full-grain leather.",
+    "bullets": [
+      "Full-grain leather",
+      "Adjustable strap",
+      "Zip top"
+    ]
+  },
+  {
+    "id": "minik-light-boot",
+    "name": "Kids Light Rain Boot",
+    "brand": "minik",
+    "cat": "ayakkabi",
+    "sub": "bot",
+    "gender": "cocuk",
+    "price": 699,
+    "old": 849,
+    "rating": 4.8,
+    "reviews": 88,
+    "sold": 540,
+    "stock": 40,
+    "material": "sentetik",
+    "heel": "duz",
+    "isNew": true,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "sari",
+        "imgs": [
+          "photo-1560769629-975ec94e6a86"
+        ]
+      },
+      {
+        "key": "pembe",
+        "imgs": [
+          "photo-1560769629-975ec94e6a86"
+        ]
+      }
+    ],
+    "sizes": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34
+    ],
+    "soldout": [],
+    "desc": "Easy pull-on rain boot for school days.",
+    "bullets": [
+      "Waterproof",
+      "Easy on",
+      "Non-slip sole"
+    ]
+  },
+  {
+    "id": "nova-gym-trainer",
+    "name": "Gym Cross Trainer",
+    "brand": "nova",
+    "cat": "ayakkabi",
+    "sub": "spor-kosu",
+    "gender": "unisex",
+    "price": 1899,
+    "old": null,
+    "rating": 4.5,
+    "reviews": 201,
+    "sold": 870,
+    "stock": 36,
+    "material": "tekstil",
+    "heel": "duz",
+    "isNew": false,
+    "fit": "narrow",
+    "colors": [
+      {
+        "key": "siyah",
+        "imgs": [
+          "photo-1600185365483-26d7a4cc7519"
+        ]
+      },
+      {
+        "key": "kirmizi",
+        "imgs": [
+          "photo-1460353581641-37baddab0fa2"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "soldout": [
+      36
+    ],
+    "desc": "Stable trainer for weights and classes.",
+    "bullets": [
+      "Stable base",
+      "Breathable mesh",
+      "Side support"
+    ]
+  },
+  {
+    "id": "lila-platform-sandal",
+    "name": "Platform Leather Sandal",
+    "brand": "lila",
+    "cat": "ayakkabi",
+    "sub": "sandalet",
+    "gender": "kadin",
+    "price": 1299,
+    "old": 1599,
+    "rating": 4.4,
+    "reviews": 73,
+    "sold": 310,
+    "stock": 24,
+    "material": "deri",
+    "heel": "orta",
+    "isNew": true,
+    "fit": "true",
+    "colors": [
+      {
+        "key": "taba",
+        "imgs": [
+          "photo-1576792741377-eb0f4f6d1a47"
+        ]
+      },
+      {
+        "key": "siyah",
+        "imgs": [
+          "photo-1562273138-f46be4ebdf33"
+        ]
+      }
+    ],
+    "sizes": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "soldout": [],
+    "desc": "Summer platform with soft leather straps.",
+    "bullets": [
+      "Leather straps",
+      "Platform 4 cm",
+      "Buckle adjust"
+    ]
+  }
+]

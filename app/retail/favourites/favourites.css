@@ -1,0 +1,27 @@
+/* Retail Favourites page — matches retail-gedikpascha-favourites.html */
+
+.gp-retail .gp-favs-page .gp-pg-hdr p:empty {
+  display: none;
+}
+
+.gp-retail .gp-favs-page .fav-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--ink2);
+}
+
+.gp-retail .gp-favs-page .fav-empty h2 {
+  font-family: var(--font-disp);
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+.gp-retail .gp-favs-page .fav-empty p {
+  font-size: 13px;
+  margin: 0 0 18px;
+}
+
+.gp-retail .gp-favs-page .fav-note {margin:0 0 16px;padding:10px 14px;border-radius:12px;background:#fff8e6;color:#7a5a00;font-size:13px}
+.gp-retail .gp-favs-page .fav-note a {font-weight:700;text-decoration:underline}

@@ -1,0 +1,592 @@
+/* Explore / products listing */
+
+.gp-explore .disc-layout {
+  max-width: none;
+  width: 100%;
+  margin: 0 0 56px;
+  padding: 0 var(--gp-inline);
+  display: flex;
+  gap: 0;
+  align-items: flex-start;
+  box-sizing: border-box;
+}
+
+@media (min-width: 900px) {
+  .gp-explore .disc-layout.sidebar-open {
+    gap: 32px;
+  }
+}
+
+.gp-explore .disc-sidebar {
+  width: 0;
+  flex-shrink: 0;
+  position: sticky;
+  top: 20px;
+  max-height: calc(100vh - 40px);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: width 0.25s ease, opacity 0.2s ease;
+}
+
+.gp-explore .disc-sidebar.open {
+  width: 250px;
+  opacity: 1;
+  visibility: visible;
+  overflow-y: auto;
+}
+
+.gp-explore .disc-sidebar-inner {
+  width: 230px;
+  background: var(--surf);
+  border: 1px solid var(--line2);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--sh);
+}
+
+.gp-explore .disc-sidebar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.gp-explore .disc-sidebar-top b {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.gp-explore .disc-sidebar-acts {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.gp-explore .pdp-link {
+  font-size: 11px;
+  color: var(--berry);
+  font-weight: 700;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.gp-explore .disc-x {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 20px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.gp-explore .fgroup {
+  margin-bottom: 18px;
+}
+
+.gp-explore .fgroup-ttl {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.gp-explore .fgroup-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gp-explore .fgroup-pills .fpill {
+  padding: 7px 12px;
+  border-radius: 18px;
+  border: 1.5px solid var(--line2);
+  background: var(--surf);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--ink2);
+  font-family: inherit;
+}
+
+.gp-explore .fgroup-pills .fpill.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* Filter groups (category list, checkboxes, price radios, colour swatches) */
+.gp-explore .disc-sidebar .fgroup {
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.gp-explore .disc-sidebar .fgroup:last-of-type {
+  border-bottom: none;
+}
+
+.gp-explore .disc-sidebar .fgroup-ttl {
+  font-size: 12.5px;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+  margin-bottom: 12px;
+}
+
+.gp-explore .f-cat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 0;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--ink2);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gp-explore .f-cat-row:hover {
+  color: var(--berry);
+}
+
+.gp-explore .f-cat-row.on {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.gp-explore .fcheck {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  color: var(--ink2);
+}
+
+.gp-explore .fcheck input {
+  accent-color: var(--berry);
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.gp-explore .fcheck.dim {
+  opacity: 0.45;
+}
+
+.gp-explore .fcount {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.gp-explore .f-colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gp-explore .f-color {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--line2);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.gp-explore .f-color:hover {
+  transform: scale(1.08);
+}
+
+.gp-explore .f-color.on {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px #fff inset, 0 0 0 3px var(--ink);
+}
+
+/* Scrollbar in the site theme (berry thumb, thin, rounded) */
+.gp-explore .disc-sidebar,
+.gp-explore .disc-sidebar-inner {
+  scrollbar-width: thin;
+  scrollbar-color: var(--berry) transparent;
+}
+
+.gp-explore .disc-sidebar::-webkit-scrollbar,
+.gp-explore .disc-sidebar-inner::-webkit-scrollbar {
+  width: 6px;
+}
+
+.gp-explore .disc-sidebar::-webkit-scrollbar-track,
+.gp-explore .disc-sidebar-inner::-webkit-scrollbar-track {
+  background: var(--berry-pale);
+  border-radius: 999px;
+  margin: 12px 0;
+}
+
+.gp-explore .disc-sidebar::-webkit-scrollbar-thumb,
+.gp-explore .disc-sidebar-inner::-webkit-scrollbar-thumb {
+  background: var(--berry);
+  border-radius: 999px;
+}
+
+.gp-explore .disc-sidebar::-webkit-scrollbar-thumb:hover,
+.gp-explore .disc-sidebar-inner::-webkit-scrollbar-thumb:hover {
+  background: var(--berry-dk);
+}
+
+.gp-explore .dsb-foot {
+  margin-top: 16px;
+}
+
+.gp-explore .dsb-foot .gp-btn-dark {
+  width: 100%;
+  text-align: center;
+}
+
+.gp-explore .dsb-ov {
+  display: none;
+}
+
+.gp-explore .disc-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.gp-explore .disc-filters {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.gp-explore .dfilt-all {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 24px;
+  border: 1.5px solid var(--ink);
+  background: var(--surf);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--ink);
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+
+.gp-explore .dfilt-all:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.gp-explore .dfilt-all svg {
+  width: 15px;
+  height: 15px;
+}
+
+.gp-explore .dfilt-chips {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  flex: 1;
+  scrollbar-width: none;
+  min-width: 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.gp-explore .dfilt-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.gp-explore .fchip {
+  flex-shrink: 0;
+  padding: 11px 18px;
+  border-radius: 24px;
+  border: 1.5px solid var(--line2);
+  background: var(--surf);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+  color: var(--ink);
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gp-explore .fchip:hover {
+  border-color: var(--ink);
+}
+
+.gp-explore .fchip.on {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.gp-explore .fchip.deal {
+  color: var(--sale);
+}
+
+.gp-explore .fchip.deal.on {
+  background: var(--sale);
+  border-color: var(--sale);
+  color: #fff;
+}
+
+.gp-explore .fchip.mysize {
+  color: var(--moss-dk);
+  border-color: var(--moss);
+}
+
+.gp-explore .fchip.mysize:hover {
+  border-color: var(--moss-dk);
+}
+
+.gp-explore .dfilt-sort {
+  position: relative;
+  flex-shrink: 0;
+  z-index: 5;
+}
+
+.gp-explore .dfilt-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 14px 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line2);
+  background: var(--surf);
+  font-family: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.gp-explore .dfilt-sort-btn:hover {
+  border-color: var(--ink2);
+}
+
+.gp-explore .dfilt-sort.open .dfilt-sort-btn {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(33, 22, 34, 0.06);
+}
+
+.gp-explore .dfilt-sort-txt {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.gp-explore .dfilt-sort-txt em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.gp-explore .dfilt-sort-chev {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: transform 0.18s ease, color 0.15s ease;
+}
+
+.gp-explore .dfilt-sort.open .dfilt-sort-chev {
+  transform: rotate(180deg);
+  color: var(--ink);
+}
+
+.gp-explore .dfilt-sort-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 220px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(20, 20, 30, 0.14);
+  z-index: 20;
+}
+
+.gp-explore .dfilt-sort-menu button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  border: none;
+  background: transparent;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink2);
+  cursor: pointer;
+}
+
+.gp-explore .dfilt-sort-menu button:hover {
+  background: var(--surf2);
+  color: var(--ink);
+}
+
+.gp-explore .dfilt-sort-menu button.on {
+  background: var(--ink);
+  color: #fff;
+}
+
+.gp-explore .dfilt-sort-menu button svg {
+  flex-shrink: 0;
+}
+
+.gp-explore .disc-count {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.gp-explore .disc-masonry {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+  padding-top: 6px;
+  margin-top: -6px;
+  padding-bottom: 8px;
+  overflow: visible;
+}
+
+.gp-explore .disc-empty {
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.gp-explore .disc-empty h2 {
+  font-family: var(--font-disp);
+  font-size: 20px;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.gp-explore .disc-empty p {
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 1199px) {
+  .gp-explore .disc-masonry {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 899px) {
+  .gp-explore .disc-layout {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 14px 40px;
+  }
+
+  /* Keep the product area at screen width (it grew to its content width and got cut off). */
+  .gp-explore .disc-main {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .gp-explore .disc-sidebar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    z-index: 470;
+    width: auto !important;
+    max-height: 0;
+    border-radius: 16px 16px 0 0;
+    background: #fff;
+  }
+
+  .gp-explore .disc-sidebar.open {
+    max-height: 86vh;
+    width: auto !important;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .gp-explore .disc-sidebar.open .disc-sidebar-inner {
+    width: 100%;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .gp-explore .disc-layout.sidebar-open .dsb-ov {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(33, 22, 34, 0.4);
+    z-index: 465;
+  }
+
+  .gp-explore .disc-masonry {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .gp-explore .dfilt-all,
+  .gp-explore .fchip,
+  .gp-explore .dfilt-sort-btn {
+    min-height: 38px;
+    padding-top: 0;
+    padding-bottom: 0;
+    font-size: 12px;
+  }
+
+  .gp-explore .dfilt-sort-btn {
+    padding-left: 14px;
+    padding-right: 12px;
+  }
+
+  .gp-explore .dfilt-sort-menu {
+    min-width: 200px;
+  }
+}
+
+@media (max-width: 699px) {
+  .gp-explore .disc-masonry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .gp-explore .disc-filters {
+    gap: 8px;
+  }
+}

@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Storefront skin · the landing page's v4.15 look for the three sections.
+   SiteHeaderShell wraps storefront page content in <div class="gp-skin"
+   data-world="t|p|s"> (display: contents). Seller panels, dashboards and the
+   admin never get it, so their design is unchanged.
+
+   Only colours, fonts and gradients change here: every section already reads
+   its palette from CSS variables, and hard-coded berry values elsewhere point
+   at the --gp-acc* variables below (with the old colour as fallback).
+   ========================================================================== */
+
+.gp-skin {
+  display: contents;
+
+  /* landing palette */
+  --gk-ink: #1a1a18;
+  --gk-tx: #2b2b28;
+  --gk-mu: #6b6a65;
+  --gk-mu2: #8f8d87;
+  --gk-ln: #e7e5e0;
+  --gk-ln2: #dad7d0;
+  --gk-cream: #f5f4f0;
+  --gk-red: #c9382d;
+  --gk-red-dk: #a82c22;
+  --gk-green: #16936d;
+  --gk-green-dk: #117657;
+  --gk-star: #f2a516;
+
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* ---------- the section's own colour (shared accent variables) ---------- */
+.gp-skin[data-world='t'] {
+  --gp-acc-wash: #f5f4f0;
+  --gp-acc-lt-rgb: 93, 98, 107;
+  --gp-acc: #3b3f46;
+  --gp-acc-dk: #26292e;
+  --gp-acc-md: #4a4f57;
+  --gp-acc-lt: #5d626b;
+  --gp-acc-lite: #9aa0a8;
+  --gp-acc-soft: #ecedef;
+  --gp-acc-rgb: 59, 63, 70;
+  --gp-acc-dk-rgb: 38, 41, 46;
+  --gp-acc-lite-rgb: 154, 160, 168;
+}
+.gp-skin[data-world='p'] {
+  --gp-acc-wash: #fdf3f1;
+  --gp-acc-lt-rgb: 217, 86, 75;
+  --gp-acc: #c9382d;
+  --gp-acc-dk: #a82c22;
+  --gp-acc-md: #b9322a;
+  --gp-acc-lt: #d9564b;
+  --gp-acc-lite: #ee9a92;
+  --gp-acc-soft: #fbe9e7;
+  --gp-acc-rgb: 201, 56, 45;
+  --gp-acc-dk-rgb: 168, 44, 34;
+  --gp-acc-lite-rgb: 238, 154, 146;
+}
+.gp-skin[data-world='s'] {
+  --gp-acc-wash: #f0f8f4;
+  --gp-acc-lt-rgb: 42, 169, 130;
+  --gp-acc: #16936d;
+  --gp-acc-dk: #117657;
+  --gp-acc-md: #14845f;
+  --gp-acc-lt: #2aa982;
+  --gp-acc-lite: #8fd3bd;
+  --gp-acc-soft: #e2f3ec;
+  --gp-acc-rgb: 22, 147, 109;
+  --gp-acc-dk-rgb: 17, 118, 87;
+  --gp-acc-lite-rgb: 143, 211, 189;
+}
+
+/* ---------- wholesale (.wholesale-theme tokens) ---------- */
+/* --ws-acc* are also read by shared components in every section, so all worlds set them. */
+.gp-skin {
+  --ws-acc: var(--gp-acc);
+  --ws-acc-dk: var(--gp-acc-dk);
+  --ws-acc-lite: var(--gp-acc-lite);
+  --ws-acc-soft: var(--gp-acc-soft);
+}
+.gp-skin[data-world='t'] {
+  --ws-ink: var(--gk-ink);
+  --ws-ink2: var(--gk-tx);
+  --ws-muted: var(--gk-mu);
+  --ws-pale: var(--gk-mu2);
+  --ws-bg2: var(--gk-cream);
+  --ws-bdr: var(--gk-ln);
+  --ws-bdr2: var(--gk-ln2);
+  --ws-navy: var(--gk-ink);
+  --ws-grn: var(--gk-green);
+  --ws-red: var(--gk-red);
+  --ws-gold: var(--gk-star);
+  color: var(--gk-ink);
+}
+.gp-skin[data-world='t'] :is(h1, h2, h3) {
+  font-family: 'Inter Tight', 'Inter', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- retail (.gp-retail tokens) ---------- */
+.gp-skin[data-world='p'] {
+  --ink: var(--gk-ink);
+  --ink2: var(--gk-tx);
+  --muted: var(--gk-mu);
+  --ann: var(--gk-ink);
+  --surf2: var(--gk-cream);
+  --line: var(--gk-ln);
+  --line2: var(--gk-ln2);
+  --berry: var(--gk-red);
+  --berry-dk: var(--gk-red-dk);
+  --berry-pale: #fbe9e7;
+  --sale: var(--gk-red);
+  --sale-dk: var(--gk-red-dk);
+  --moss: var(--gk-green);
+  --moss-dk: var(--gk-green-dk);
+  --moss-pale: #e2f3ec;
+  --gold: var(--gk-star);
+  --sh: 0 1px 2px rgba(26, 26, 24, 0.05), 0 8px 24px rgba(26, 26, 24, 0.06);
+  --sh2: 0 20px 50px rgba(26, 26, 24, 0.16);
+  --font-disp: 'Inter Tight', 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'Inter', sans-serif;
+  color: var(--gk-ink);
+}
+
+/* ---------- social (.gs tokens live on .gs itself, so target it) ---------- */
+.gp-skin[data-world='s'] .gs {
+  --font: 'Inter', system-ui, sans-serif;
+  --text: var(--gk-ink);
+  --text-2: var(--gk-tx);
+  --ink: var(--gk-ink);
+  --muted: var(--gk-mu);
+  --faint: var(--gk-mu2);
+  --surface-2: var(--gk-cream);
+  --border: var(--gk-ln);
+  --border-strong: var(--gk-ln2);
+  --petrol: var(--gk-green);
+  --petrol-2: var(--gk-green-dk);
+  --petrol-soft: #e2f3ec;
+  --link: var(--gk-green);
+  --link-soft: #e2f3ec;
+  --ok: var(--gk-green);
+  --brick: var(--gk-red);
+  --brass: var(--gk-star);
+  --shadow-1: 0 1px 2px rgba(26, 26, 24, 0.05), 0 1px 3px rgba(26, 26, 24, 0.04);
+  --shadow-2: 0 6px 24px rgba(26, 26, 24, 0.08), 0 2px 6px rgba(26, 26, 24, 0.05);
+  --shadow-3: 0 18px 48px rgba(26, 26, 24, 0.18);
+}
+.gp-skin[data-world='s'] .gs :is(h1, h2, h3) {
+  font-family: 'Inter Tight', 'Inter', sans-serif;
+  letter-spacing: -0.02em;
+}

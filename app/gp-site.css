@@ -1,0 +1,2534 @@
+/* ==========================================================================
+   Gedikpascha storefront · v4.15 design (shared chrome for the three worlds)
+   Everything is scoped under .gp-site, which StorefrontShell only renders on
+   storefront pages. Seller panels, dashboards and the admin never get it.
+   ========================================================================== */
+
+.gp-site {
+  --ink: #1a1a18;
+  --tx: #2b2b28;
+  --mu: #6b6a65;
+  --mu2: #8f8d87;
+  --ln: #e7e5e0;
+  --ln2: #f0eeea;
+  --cream: #f5f4f0;
+  --wt: #3b3f46;
+  --wp: #c9382d;
+  --ws: #16936d;
+  --tT: #ecedef;
+  --tP: #fbe9e7;
+  --tS: #e2f3ec;
+  --star: #f2a516;
+  --ok: #16936d;
+  --gps-wrap: min(1360px, calc(100% - 80px));
+  /* the current world's colour; data-world below switches it */
+  --c: var(--wt);
+  --tint: var(--tT);
+
+  /* the retail section's left rail is replaced by the shared header */
+  --gp-rail: 0px;
+  --gp-railw: 0px;
+  --gp-inline: max(var(--gp-gutter, 20px), calc((var(--gp-vw, 100vw) - var(--gp-content, 1320px)) / 2));
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #fff;
+  color: var(--tx);
+  font-family: var(--gps-font), Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.gp-site[data-world='p'] {
+  --c: var(--wp);
+  --tint: var(--tP);
+}
+.gp-site[data-world='s'] {
+  --c: var(--ws);
+  --tint: var(--tS);
+}
+.gp-site [data-w='t'] {
+  --c: var(--wt);
+  --tint: var(--tT);
+}
+.gp-site [data-w='p'] {
+  --c: var(--wp);
+  --tint: var(--tP);
+}
+.gp-site [data-w='s'] {
+  --c: var(--ws);
+  --tint: var(--tS);
+}
+
+.gp-site .gps-main {
+  flex: 1 0 auto;
+  min-width: 0;
+}
+.gp-site .gps-wrap {
+  width: var(--gps-wrap);
+  margin: 0 auto;
+}
+.gp-site .gps-tight {
+  font-family: var(--gps-font-tight), 'Inter Tight', Inter, sans-serif;
+  letter-spacing: -0.02em;
+}
+/* chrome-only resets (pages keep their own) */
+.gps-util,
+.gps-hdr,
+.gps-worlds,
+.gps-catnav,
+.gps-trust,
+.gps-band,
+.gps-ft,
+.gps-cookie,
+.gps-mm {
+  font-family: var(--gps-font), Inter, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+:where(.gp-site :is(.gps-util, .gps-hdr, .gps-worlds, .gps-catnav, .gps-trust, .gps-band, .gps-ft, .gps-cookie, .gps-mm)) :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+:where(.gp-site :is(.gps-util, .gps-hdr, .gps-worlds, .gps-catnav, .gps-trust, .gps-band, .gps-ft, .gps-cookie, .gps-mm)) :where(button, input) {
+  font: inherit;
+  color: inherit;
+}
+:where(.gp-site :is(.gps-util, .gps-hdr, .gps-worlds, .gps-catnav, .gps-trust, .gps-band, .gps-ft, .gps-cookie, .gps-mm)) :where(button) {
+  cursor: pointer;
+}
+:where(.gp-site :is(.gps-util, .gps-hdr, .gps-worlds, .gps-catnav, .gps-trust, .gps-band, .gps-ft, .gps-cookie, .gps-mm)) :where(h3, h5, p, ul) {
+  margin: 0;
+}
+:where(.gp-site :is(.gps-util, .gps-hdr, .gps-worlds, .gps-catnav, .gps-trust, .gps-band, .gps-ft, .gps-cookie, .gps-mm)) :where(ul) {
+  padding: 0;
+  list-style: none;
+}
+.gp-site :is(.gps-hdr, .gps-worlds, .gps-catnav, .gps-trust, .gps-ft, .gps-mm) svg {
+  flex-shrink: 0;
+}
+
+/* ---------- buttons ---------- */
+.gp-site .gps-btn {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 11px;
+  border: 1.5px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: filter 0.15s, background 0.15s;
+  cursor: pointer;
+  text-decoration: none;
+}
+.gp-site .gps-btn:hover {
+  filter: brightness(1.08);
+}
+.gp-site .gps-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.gp-site .gps-btn-dark {
+  background: var(--ink);
+  color: #fff;
+}
+.gp-site .gps-btn-line {
+  background: #fff;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.gp-site .gps-btn-line:hover {
+  background: var(--cream);
+  filter: none;
+}
+.gp-site .gps-btn-sm {
+  height: 36px;
+  padding: 0 13px;
+  font-size: 13px;
+  border-radius: 9px;
+}
+
+/* ---------- utility bar ---------- */
+.gps-util {
+  background: #1a1a18;
+  color: #d9d7d1;
+  font-size: 12.5px;
+}
+.gps-util-in {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.gps-util-l {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+}
+.gps-tk {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s, transform 0.35s;
+}
+.gps-tk.on {
+  opacity: 1;
+  transform: none;
+}
+.gps-util-r {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  white-space: nowrap;
+}
+.gps-util-r a:hover {
+  color: #fff;
+}
+/* TR / EN: a segmented control in the header, beside the Sell button */
+.gp-site .gps-lang {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: 42px;
+  padding: 3px;
+  margin-right: 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 11px;
+  background: #fff;
+}
+.gp-site .gps-lang button {
+  height: 100%;
+  min-width: 38px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--mu);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.gp-site .gps-lang button.on {
+  background: var(--ink);
+  color: #fff;
+}
+.gp-site .gps-lang button:not(.on):hover {
+  background: var(--ln2);
+  color: var(--ink);
+}
+.gp-site .gps-lang button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ---------- header ---------- */
+.gps-hdr {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #fff;
+  border-bottom: 1px solid var(--ln);
+}
+.gps-hdr-in {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.gp-site .gps-logo {
+  font-family: var(--gps-font-tight), 'Inter Tight', Inter, sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.gps-logo-mark {
+  display: grid;
+  grid-template-columns: repeat(2, 10px);
+  grid-template-rows: repeat(2, 10px);
+  column-gap: 3px;
+  row-gap: 1px;
+  margin-right: 2px;
+}
+.gps-logo-mark i {
+  display: block;
+  border-radius: 50%;
+}
+.gps-logo-mark i:nth-child(1) {
+  grid-column: 1 / span 2;
+  justify-self: center;
+  width: 10px;
+  background: var(--ink);
+}
+.gps-logo-mark i:nth-child(2) {
+  background: #e8665c;
+}
+.gps-logo-mark i:nth-child(3) {
+  background: #3cc497;
+}
+.gps-burger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  border-radius: 10px;
+  place-items: center;
+  color: var(--ink);
+}
+
+/* search */
+.gps-search {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+}
+.gps-search-ic {
+  margin-left: 16px;
+  color: var(--mu2);
+}
+.gps-scope {
+  position: relative;
+  flex: 0 0 auto;
+}
+.gps-scope-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  margin-left: 8px;
+  padding: 0 8px 0 9px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--tint);
+  color: var(--c) !important;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.gps-scope-chip:hover {
+  filter: brightness(0.97);
+}
+.gps-scope-list {
+  position: absolute;
+  left: 8px;
+  top: calc(100% + 10px);
+  z-index: 70;
+  width: 200px;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid var(--ln);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px -18px rgba(20, 20, 18, 0.28);
+  display: flex;
+  flex-direction: column;
+}
+.gps-scope-list button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 38px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+}
+.gps-scope-list button svg {
+  color: var(--c);
+}
+.gps-scope-list button:hover,
+.gps-scope-list button.on {
+  background: var(--tint);
+  color: var(--c) !important;
+}
+.gps-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  padding: 0 12px;
+  font-size: 15px;
+  background: transparent;
+}
+.gps-search input::placeholder {
+  color: #9a9892;
+}
+.gps-search-go {
+  flex: 0 0 auto;
+  height: 42px;
+  margin: 0 4px 0 2px;
+  padding: 0 20px 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff !important;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14.5px;
+}
+.gps-suggest {
+  position: absolute;
+  left: -1.5px;
+  right: -1.5px;
+  top: calc(100% + 8px);
+  z-index: 70;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+  box-shadow: 0 24px 50px -20px rgba(20, 20, 18, 0.3);
+}
+.gps-suggest button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  border: 0;
+  background: none;
+  padding: 8px 10px;
+  border-radius: 9px;
+  text-align: left;
+  font-size: 14px;
+}
+.gps-suggest button:hover,
+.gps-suggest button.on {
+  background: var(--cream);
+}
+.gps-suggest img,
+.gps-suggest-ph {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.gps-suggest-ph {
+  display: grid;
+  place-items: center;
+  background: var(--ln2);
+  color: var(--mu2);
+}
+.gps-suggest-tx {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.gps-suggest-tx b {
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gps-suggest-tx small {
+  font-size: 12px;
+  color: var(--mu);
+}
+.gps-suggest em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mu);
+  background: var(--ln2);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+
+/* actions */
+.gps-acts {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.gps-act {
+  position: relative;
+}
+.gps-act > a,
+.gps-act > button {
+  height: 48px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  position: relative;
+  color: var(--ink);
+}
+.gps-act > a:hover,
+.gps-act > button:hover {
+  background: var(--cream);
+}
+.gps-act > button.gps-btn-sell {
+  height: 42px;
+  padding: 0 15px;
+  border: 1.5px solid var(--ink);
+  border-radius: 11px;
+  gap: 7px;
+  font-weight: 700;
+  margin-right: 8px;
+}
+.gps-act > button.gps-btn-sell:hover,
+.gps-act--sell:hover > button.gps-btn-sell,
+.gps-act--sell:focus-within > button.gps-btn-sell {
+  background: var(--ink);
+  color: #fff;
+}
+.gps-two {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+  max-width: 120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gps-two small {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--mu);
+}
+.gp-site .gps-cnt {
+  position: absolute;
+  top: 3px;
+  left: 23px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--wp);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  font-style: normal;
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+  box-sizing: content-box;
+  line-height: 1;
+}
+
+/* pop-ups */
+.gps-pop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 60;
+  background: #fff;
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+  box-shadow: 0 20px 50px -18px rgba(20, 20, 18, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: all 0.18s;
+  text-align: left;
+}
+.gps-pop::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10px;
+  height: 10px;
+}
+.gps-act:hover > .gps-pop,
+.gps-act:focus-within > .gps-pop {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.gps-pop-k {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mu2);
+  padding: 4px 8px 8px;
+}
+.gps-sell-pop {
+  width: 300px;
+  padding: 10px;
+  right: auto;
+  left: 0;
+}
+.gps-sell-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px;
+  border-radius: 10px;
+}
+.gps-sell-row:hover {
+  background: var(--tint);
+}
+.gps-sell-ic {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--c);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.gps-sell-row b {
+  display: block;
+  font-size: 14px;
+  color: var(--ink);
+}
+.gps-sell-row:hover b {
+  color: var(--c);
+}
+.gps-sell-row small {
+  font-size: 12.5px;
+  color: var(--mu);
+}
+/* which world each option belongs to, in that world's colour */
+.gp-site .gps-sell-w {
+  display: inline-block;
+  margin-bottom: 2px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--c);
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.gps-acc-pop {
+  width: 300px;
+  padding: 16px;
+}
+.gps-acc-pop > .gps-btn {
+  width: 100%;
+  margin-bottom: 8px;
+}
+.gps-pop-note {
+  font-size: 12.5px;
+  color: var(--mu);
+  line-height: 1.45;
+  margin: 4px 0 0 !important;
+  padding: 10px 12px;
+  background: #f7f6f3;
+  border-radius: 10px;
+}
+.gps-pop-note b {
+  color: var(--tx);
+}
+.gps-acc-who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 4px 12px;
+  border-bottom: 1px solid var(--ln2);
+  margin-bottom: 6px;
+}
+.gps-acc-who b {
+  display: block;
+  font-size: 14px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gps-acc-who small {
+  display: block;
+  font-size: 12px;
+  color: var(--mu);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gps-acc-av {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.gps-pop-links li a,
+.gps-pop-links li button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 6px;
+  border: 0;
+  background: none;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--tx);
+  text-align: left;
+}
+.gps-pop-links li a:hover,
+.gps-pop-links li button:hover {
+  background: var(--cream);
+}
+.gps-pop-links li svg {
+  color: var(--mu);
+}
+.gps-pop-links--panels {
+  margin-top: 6px !important;
+  padding-top: 6px !important;
+  border-top: 1px solid var(--ln2);
+}
+.gps-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c);
+  flex-shrink: 0;
+}
+.gps-dot--ink {
+  background: var(--ink);
+}
+.gp-site .gps-acc-out {
+  width: 100%;
+  margin-top: 10px;
+}
+.gps-cart-pop {
+  width: 360px;
+}
+.gps-cp-h {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--ln);
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  justify-content: space-between;
+}
+.gps-cp-h span {
+  color: var(--mu);
+  font-weight: 500;
+  font-size: 13px;
+}
+.gps-cp-empty {
+  padding: 28px 20px;
+  text-align: center;
+  color: var(--mu);
+  font-size: 13.5px;
+}
+.gps-cp-empty svg {
+  margin: 0 auto 10px;
+  color: #c9c6be;
+}
+.gps-cp-f {
+  padding: 12px 16px 16px;
+}
+.gp-site .gps-cp-f .gps-btn {
+  width: 100%;
+}
+
+/* ---------- the three world tabs ---------- */
+.gps-worlds {
+  background: #fff;
+}
+.gps-worlds-in {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 12px 0;
+  border: 1.5px solid #dad8d1;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+}
+.gps-wt {
+  position: relative;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 20px 0 14px;
+  background: #fff;
+  min-width: 0;
+  transition: background 0.2s;
+}
+.gps-wt + .gps-wt {
+  border-left: 1.5px solid #e4e2dc;
+}
+.gps-wt:hover,
+.gps-wt.on {
+  background: var(--tint);
+}
+.gps-wt::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--c);
+  transform: scaleX(0);
+  transition: transform 0.2s;
+}
+.gps-wt:hover::after,
+.gps-wt.on::after {
+  transform: scaleX(1);
+}
+.gps-wt-ic {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--c);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.gps-wt-tx {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.gps-wt-tx b {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.gps-wt:hover .gps-wt-tx b,
+.gps-wt.on .gps-wt-tx b {
+  color: var(--c);
+}
+.gps-wt-tx small {
+  font-size: 14px;
+  color: var(--mu);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gps-wt-tx em {
+  font-style: normal;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--c);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gps-wt-ck {
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--c);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.gps-wt-go {
+  margin-left: auto;
+  color: var(--mu2);
+}
+.gps-wt:hover .gps-wt-go {
+  color: var(--c);
+}
+
+/* inside a world: compact segmented switcher, first item of the category row */
+.gp-site .gps-cat-in--lead {
+  height: 50px;
+}
+/* slim, dense row like the reference: smaller type and tighter spacing so more fits */
+.gp-site .gps-cat-in.gps-cat-in--lead .gps-ci,
+.gp-site .gps-cat-in.gps-cat-in--lead .ws-navcat-btn {
+  padding: 0 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  gap: 5px;
+}
+.gp-site .gps-cat-in--lead .gps-ci svg {
+  width: 14px;
+  height: 14px;
+}
+.gps-cat-lead {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.gps-cat-div {
+  width: 1px;
+  height: 20px;
+  margin: 0 6px 0 14px;
+  background: var(--ln);
+  flex-shrink: 0;
+}
+/* the first category sits after the divider now, so it keeps its normal left padding */
+.gp-site .gps-cat-in .gps-cat-lead ~ .gps-mi.first > .gps-ci,
+.gp-site .gps-cat-in .gps-cat-lead + .gps-ci {
+  padding-left: 9px;
+}
+.gps-wsw {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 3px;
+  border-radius: 10px;
+  background: #f0efeb;
+}
+.gps-wsw-it {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px 0 4px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #5c5b56;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.gps-wsw-it:hover {
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--ink);
+}
+.gps-wsw-it.on {
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgba(20, 20, 18, 0.12);
+}
+.gps-wsw-ic {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--c);
+  color: #fff;
+}
+.gps-wsw-ic svg {
+  width: 12px;
+  height: 12px;
+}
+.gps-wsw-live {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #e5484d;
+  box-shadow: 0 0 0 2px rgba(229, 72, 77, 0.18);
+}
+/* the row with the switcher is longer than the page: it scrolls sideways at every width.
+   The dropdowns hang from the wrapper (not the scrolling row), so the scroll never clips them. */
+.gp-site .gps-cat-wrap {
+  position: relative;
+}
+.gp-site .gps-cat-in--lead {
+  position: static;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.gp-site .gps-cat-in--lead::-webkit-scrollbar {
+  display: none;
+}
+/* the switcher stays pinned while the categories move under the fade */
+.gps-cat-lead {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  height: 100%;
+  background: #fff;
+}
+.gps-cat-lead::before {
+  /* covers the row's side padding on small screens so categories don't peek out on the left */
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  width: 16px;
+  background: #fff;
+}
+.gps-cat-arr {
+  position: absolute;
+  top: 0;
+  bottom: 1px;
+  z-index: 3;
+  width: 52px;
+  display: flex;
+  align-items: center;
+  border: 0;
+  padding: 0;
+  color: var(--ink);
+  cursor: pointer;
+}
+.gps-cat-arr svg {
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--ln);
+  box-shadow: 0 1px 4px rgba(20, 20, 18, 0.12);
+  transition: background 0.15s;
+}
+.gps-cat-arr:hover svg {
+  background: #f0efeb;
+}
+.gps-cat-arr--r {
+  right: 0;
+  justify-content: flex-end;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0), #fff 55%);
+}
+@media (max-width: 1239px) {
+  /* touch screens swipe; the arrows are only for mouse users */
+  .gps-cat-arr {
+    width: 36px;
+  }
+  .gps-cat-arr svg {
+    display: none;
+  }
+}
+/* phones: only the current section keeps its name, the others become icons */
+@media (max-width: 760px) {
+  .gp-site .gps-cat-in--lead {
+    height: 46px;
+  }
+  .gps-wsw-it {
+    padding: 0 4px;
+  }
+  .gps-wsw-it.on {
+    padding-right: 9px;
+  }
+  .gps-wsw-it:not(.on) .gps-wsw-lb {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .gps-wsw-live {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    box-shadow: 0 0 0 2px #f0efeb;
+  }
+  .gps-cat-div {
+    margin: 0 2px 0 10px;
+  }
+}
+
+/* bar click: the prototype's pulse on the frame, flash on the bars, underline growing in */
+.gps-wt-ic,
+.gps-wt-ck {
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.25s;
+}
+.gps-wt:active .gps-wt-ic {
+  transform: scale(0.92);
+}
+.gps-picking {
+  animation: gps-kpulse 1.1s ease-out 1;
+}
+.gps-picking .gps-wt.on .gps-wt-ic {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--c);
+}
+.gps-enter {
+  animation: gps-kpulse 1.1s ease-out 1;
+}
+.gps-enter .gps-wt {
+  animation: gps-kflash 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.gps-enter .gps-wt:nth-child(2) {
+  animation-delay: 0.06s;
+}
+.gps-enter .gps-wt:nth-child(3) {
+  animation-delay: 0.12s;
+}
+.gps-enter .gps-wt.on::after {
+  animation: gps-grow 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+}
+.gps-enter .gps-wt.on .gps-wt-ck {
+  animation: gps-pop 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s both;
+}
+@keyframes gps-kpulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(20, 20, 18, 0.28);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(20, 20, 18, 0);
+  }
+}
+@keyframes gps-kflash {
+  from {
+    opacity: 0.3;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes gps-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes gps-pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* ---------- category bar ---------- */
+.gps-catnav {
+  position: relative;
+  z-index: 40;
+  background: #fff;
+  border-bottom: 1px solid var(--ln);
+}
+.gps-cat-in {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 46px;
+}
+.gp-site .gps-ci {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tx);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  position: relative;
+}
+.gp-site .gps-cat-in > .gps-ci:first-child {
+  padding-left: 0;
+}
+.gp-site .gps-ci:hover,
+.gp-site .gps-ci.on {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+.gp-site .gps-ci.hot {
+  color: var(--wp);
+}
+.gp-site .gps-ci.hot:hover {
+  border-bottom-color: var(--wp);
+}
+.gp-site .gps-ci.live {
+  color: var(--ws);
+}
+.gp-site .gps-ci.live:hover,
+.gp-site .gps-ci.live.on {
+  border-bottom-color: var(--ws);
+}
+/* Retail Swap: a filled pill so it stands out in the bar. */
+.gp-site .gps-ci.swap {
+  height: 34px;
+  margin-left: 8px;
+  padding: 0 14px 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--wp) 0%, #e2603f 100%);
+  color: #fff;
+  box-shadow: 0 4px 12px -4px rgba(201, 56, 45, 0.55);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.gp-site .gps-ci.swap:hover,
+.gp-site .gps-ci.swap.on {
+  color: #fff;
+  border: 0;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -4px rgba(201, 56, 45, 0.65);
+}
+.gp-site .gps-ci.swap > svg {
+  width: 22px;
+  height: 22px;
+  padding: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+}
+.gp-site .gps-ci.swap small {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--wp);
+}
+.gps-ci-badge {
+  font-style: normal;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--wp);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.gps-livedot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e5483b;
+  display: inline-block;
+  box-shadow: 0 0 0 0 rgba(229, 72, 59, 0.5);
+  animation: gps-pulse 1.6s infinite;
+}
+@keyframes gps-pulse {
+  70% {
+    box-shadow: 0 0 0 7px rgba(229, 72, 59, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(229, 72, 59, 0);
+  }
+}
+.gps-cat-sp {
+  flex: 1;
+  min-width: 12px;
+}
+.gps-allcats {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 14px 0 0;
+  margin-right: 4px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.gps-allcats:hover,
+.gps-allcats.on {
+  border-bottom-color: var(--ink);
+}
+.gps-allcats .gps-chev {
+  transition: transform 0.2s;
+}
+.gps-allcats.on .gps-chev {
+  transform: rotate(180deg);
+}
+.gps-mega {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 60;
+  padding-top: 6px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.18s, transform 0.18s, visibility 0s linear 0.18s;
+}
+.gps-mega.on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+/* the wholesale hover categories, restyled as category-bar links */
+.gp-site .gps-catnav .ws-navcats {
+  height: 100%;
+  gap: 0;
+}
+.gp-site .gps-catnav .ws-navcat {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.gp-site .gps-catnav .ws-navcat-btn {
+  height: 100%;
+  padding: 0 14px;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tx);
+  background: none !important;
+}
+.gp-site .gps-catnav .ws-navcat:hover .ws-navcat-btn,
+.gp-site .gps-catnav .ws-navcat:focus-within .ws-navcat-btn,
+.gp-site .gps-catnav .ws-navcat.is-active .ws-navcat-btn {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+.gp-site .gps-catnav .ws-navcat:hover .ws-navcat-chev,
+.gp-site .gps-catnav .ws-navcat:focus-within .ws-navcat-chev {
+  color: var(--ink);
+}
+.gp-site .gps-catnav .ws-navcat-panel {
+  padding-top: 0;
+}
+
+/* ---------- trust strip ---------- */
+.gps-trust {
+  border-top: 1px solid var(--ln);
+  border-bottom: 1px solid var(--ln);
+  background: #fff;
+  margin-top: 40px;
+}
+.gps-trust-in {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 22px 0;
+}
+.gps-tr {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 18px;
+}
+.gps-tr:first-child {
+  padding-left: 0;
+}
+.gps-tr + .gps-tr {
+  border-left: 1px solid var(--ln);
+}
+.gps-ti {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--cream);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.gps-tr b {
+  display: block;
+  font-size: 14px;
+  color: var(--ink);
+}
+.gps-tr small {
+  font-size: 12.5px;
+  color: var(--mu);
+}
+
+/* ---------- newsletter band ---------- */
+.gps-band {
+  background: var(--cream);
+}
+.gps-band-in {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  padding: 40px 0;
+  align-items: center;
+}
+.gps-band h3 {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.gps-band p {
+  font-size: 14px;
+  color: var(--mu);
+  margin-top: 6px;
+}
+.gps-nl {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+.gps-nl input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  border: 1px solid var(--ln);
+  border-radius: 12px;
+  padding: 0 16px;
+  outline: 0;
+  background: #fff;
+  font-size: 14px;
+}
+.gps-nl input:focus {
+  border-color: var(--ink);
+}
+.gp-site .gps-nl .gps-btn {
+  height: 48px;
+}
+.gps-band .gps-nl-legal {
+  font-size: 11.5px;
+  color: var(--mu2);
+  margin-top: 10px;
+}
+.gps-nl-legal a {
+  text-decoration: underline !important;
+}
+.gps-band .gps-nl-ok {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--tS);
+  color: var(--ws);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gps-band .gps-nl-err {
+  color: var(--wp);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* ---------- footer ---------- */
+.gps-ft {
+  background: #151514;
+  color: #bdbbb4;
+  font-size: 13.5px;
+}
+.gps-ft-in {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  padding: 48px 0 36px;
+}
+.gp-site .gps-ft .gps-logo {
+  color: #fff;
+}
+.gps-ft .gps-logo-mark i:nth-child(1) {
+  background: #fff;
+}
+.gps-ft-about p {
+  margin-top: 12px;
+  line-height: 1.6;
+  max-width: 300px;
+}
+.gps-ft h5 {
+  margin: 0 0 14px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.gps-ft li {
+  margin-bottom: 9px;
+}
+.gps-ft li a:hover {
+  color: #fff;
+}
+.gps-ft-help {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gps-ft-help a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff !important;
+  font-weight: 600;
+}
+.gps-fi {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #262624;
+  display: grid;
+  place-items: center;
+}
+.gps-ft-help small {
+  display: block;
+  color: #8f8d87;
+  font-weight: 500;
+  font-size: 12px;
+}
+.gps-ft-mid {
+  border-top: 1px solid #2a2a27;
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.gps-pay {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.gps-pay .l {
+  font-size: 12.5px;
+  color: #8f8d87;
+  margin-right: 4px;
+}
+.gps-pay i {
+  font-style: normal;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: #fff;
+  color: #1a1a18;
+  font-weight: 800;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+  letter-spacing: 0.01em;
+}
+.gps-pay i.v {
+  color: #1a1f71;
+  font-style: italic;
+  font-size: 14px;
+}
+.gps-pay i.mc {
+  color: #eb001b;
+}
+.gps-pay i.tr {
+  color: #00a2e1;
+}
+.gps-pay i.g {
+  background: #262624;
+  color: #d9d7d1;
+  font-weight: 600;
+}
+.gps-secure {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #8f8d87;
+}
+.gps-ft-bot {
+  border-top: 1px solid #2a2a27;
+  padding: 18px 0 28px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12.5px;
+  color: #8f8d87;
+}
+.gps-ft-bot nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.gps-ft-bot a:hover {
+  color: #fff;
+}
+
+/* ---------- cookie notice ---------- */
+.gps-cookie {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  width: min(1000px, calc(100% - 48px));
+  z-index: 90;
+  background: #fff;
+  border: 1px solid var(--ln);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.35);
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 13.5px;
+  animation: gps-up 0.3s ease;
+}
+@keyframes gps-up {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+}
+.gps-cookie p {
+  flex: 1;
+  color: var(--mu);
+  line-height: 1.5;
+}
+.gps-cookie p b {
+  color: var(--ink);
+}
+.gps-cookie p a {
+  text-decoration: underline !important;
+  color: var(--tx);
+}
+.gps-ck {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--cream);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--ink);
+}
+
+/* ---------- mobile drawer ---------- */
+.gps-mm {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+.gps-mm.open {
+  pointer-events: auto;
+}
+.gps-mm-ov {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(20, 20, 18, 0.45);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.gps-mm.open .gps-mm-ov {
+  opacity: 1;
+}
+.gps-mm-panel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: min(340px, 88vw);
+  background: #fff;
+  overflow-y: auto;
+  transform: translateX(-100%);
+  transition: transform 0.24s ease;
+  padding: 0 16px 24px;
+}
+.gps-mm.open .gps-mm-panel {
+  transform: none;
+}
+.gps-mm-h {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ln);
+}
+.gps-mm-h button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+}
+.gps-mm-worlds {
+  display: grid;
+  gap: 8px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ln);
+}
+.gps-mm-worlds a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1.5px solid var(--ln);
+  font-weight: 700;
+  color: var(--ink);
+}
+.gps-mm-worlds a .gps-wt-ic {
+  width: 30px;
+  height: 30px;
+}
+.gps-mm-worlds a.on {
+  background: var(--tint);
+  border-color: var(--c);
+  color: var(--c);
+}
+.gps-mm-links {
+  padding: 10px 0 !important;
+}
+.gps-mm-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 46px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 1px solid var(--ln2);
+}
+.gps-mm-links a svg {
+  color: var(--mu2);
+}
+.gps-mm-links--soft a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mu);
+  border-bottom: 0;
+  height: 40px;
+}
+
+/* ---------- section-specific fixes inside the shared chrome ---------- */
+/* social: the old side menu is gone, so the page column centres in the site width */
+.gp-site .gs.gs--site {
+  min-height: 0;
+  --font: var(--gps-font), Inter, system-ui, sans-serif;
+  --petrol: #16936d;
+  --petrol-2: #0f7a5a;
+  --petrol-soft: #e2f3ec;
+  --ink: #1a1a18;
+  --ok: #16936d;
+}
+.gp-site .gs--site .g-main--site {
+  width: var(--gps-wrap);
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+/* wholesale: the page font follows the storefront */
+.gp-site[data-world='t'] .gps-main {
+  font-family: var(--gps-font), Inter, system-ui, sans-serif;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1240px) {
+  .gps-hdr-in {
+    gap: 18px;
+  }
+  .gps-act--acc .gps-two {
+    display: none;
+  }
+  .gps-wt-tx em {
+    display: none;
+  }
+}
+@media (max-width: 1100px) {
+  .gp-site {
+    --gps-wrap: min(1360px, calc(100% - 48px));
+  }
+  .gps-ft-in {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .gps-ft-about {
+    grid-column: 1 / -1;
+  }
+  .gps-trust-in {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 0;
+  }
+  .gps-tr:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+@media (max-width: 860px) {
+  .gp-site {
+    --gps-wrap: calc(100% - 32px);
+  }
+  .gps-util-r a {
+    display: none;
+  }
+  .gps-util-r {
+    gap: 10px;
+  }
+  .gps-tk {
+    font-size: 12px;
+  }
+  .gps-hdr-in {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 8px 4px;
+    padding: 8px 0 10px;
+  }
+  .gps-burger {
+    display: grid;
+    margin-left: -8px;
+  }
+  .gp-site .gps-logo {
+    font-size: 21px;
+    gap: 8px;
+  }
+  .gps-logo-mark {
+    grid-template-columns: repeat(2, 8.5px);
+    grid-template-rows: repeat(2, 8.5px);
+    column-gap: 2.5px;
+  }
+  .gps-logo-mark i:nth-child(1) {
+    width: 8.5px;
+  }
+  .gps-search {
+    order: 3;
+    flex: 1 1 100%;
+    height: 48px;
+  }
+  .gps-search-ic {
+    margin-left: 12px;
+  }
+  .gps-scope-chip {
+    margin-left: 6px;
+    padding-left: 7px;
+  }
+  .gps-search-go {
+    padding: 0 14px 0 12px;
+    height: 38px;
+  }
+  .gps-acts {
+    gap: 0;
+  }
+  .gps-act {
+    position: static;
+  }
+  .gps-two {
+    display: none !important;
+  }
+  .gps-act > a,
+  .gps-act > button {
+    height: 42px;
+    padding: 0 9px;
+  }
+  .gps-act > button.gps-btn-sell {
+    padding: 0 9px;
+    margin-right: 2px;
+  }
+  .gps-pop {
+    left: 8px !important;
+    right: 8px;
+    width: auto !important;
+    top: calc(100% - 4px);
+  }
+  .gps-cnt {
+    left: 20px !important;
+  }
+
+  .gps-worlds-in {
+    margin: 8px 0;
+    border-radius: 16px;
+    gap: 0;
+  }
+  .gps-wt {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    height: auto;
+    padding: 10px 10px 11px;
+    gap: 8px;
+  }
+  .gps-wt-ic {
+    width: 34px;
+    height: 34px;
+  }
+  .gps-wt-ic svg {
+    width: 16px;
+    height: 16px;
+  }
+  .gps-wt-tx {
+    gap: 2px;
+    width: 100%;
+  }
+  .gps-wt-tx b {
+    font-size: 15px;
+  }
+  .gps-wt-tx small {
+    font-size: 11.5px;
+    line-height: 1.3;
+    white-space: normal;
+  }
+  .gps-wt-ck,
+  .gps-wt-go {
+    position: absolute;
+    top: 10px;
+    right: 9px;
+    margin: 0;
+  }
+  .gps-wt-go {
+    width: 16px;
+    height: 16px;
+  }
+
+  .gps-catnav .gps-wrap {
+    width: 100%;
+  }
+  .gps-cat-in {
+    height: 42px;
+    padding: 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .gps-cat-in::-webkit-scrollbar {
+    display: none;
+  }
+  .gp-site .gps-ci,
+  .gp-site .gps-catnav .ws-navcat-btn {
+    padding: 0 11px;
+  }
+  .gps-cat-sp {
+    flex: 0 0 0;
+    min-width: 0;
+  }
+  .gps-mega,
+  .gp-site .gps-catnav .ws-navcat-panel {
+    display: none !important;
+  }
+
+  .gps-trust {
+    margin-top: 28px;
+  }
+  .gps-trust-in {
+    padding: 18px 0;
+  }
+  .gps-tr {
+    padding: 0 10px;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .gps-tr + .gps-tr {
+    border-left: 0;
+  }
+  .gps-tr:nth-child(odd) {
+    padding-left: 0;
+  }
+  .gps-ti {
+    width: 38px;
+    height: 38px;
+  }
+  .gps-band-in {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    padding: 30px 0;
+  }
+  .gps-nl {
+    flex-wrap: wrap;
+  }
+  .gps-nl input {
+    flex: 1 1 200px;
+  }
+  .gps-ft-in {
+    grid-template-columns: 1fr 1fr;
+    gap: 26px 20px;
+    padding: 34px 0 26px;
+  }
+  .gps-ft-mid {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .gps-ft-bot {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .gps-ft-bot nav {
+    gap: 8px 14px;
+  }
+  .gps-cookie {
+    flex-wrap: wrap;
+    gap: 10px;
+    bottom: 10px;
+    width: calc(100% - 20px);
+    padding: 12px 14px;
+  }
+  .gps-ck {
+    display: none;
+  }
+  .gps-cookie p {
+    flex: 1 1 100%;
+    font-size: 12.5px;
+  }
+  .gps-cookie .gps-btn {
+    flex: 1;
+  }
+  .gp-site .gs--site .g-main--site {
+    padding: 14px 0 40px;
+  }
+}
+@media (max-width: 560px) {
+  /* one row: menu, logo and icons; the search goes full width below */
+  .gps-act > button.gps-btn-sell {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+    font-size: 0;
+    gap: 0;
+  }
+  .gps-search-go {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+    font-size: 0;
+    gap: 0;
+  }
+  .gps-scope-chip {
+    font-size: 0;
+    gap: 4px;
+  }
+  /* messages stay one tap away in the social category bar */
+  .gps-act--msg {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  .gp-site .gps-logo {
+    font-size: 19px;
+  }
+  .gps-act > a,
+  .gps-act > button {
+    padding: 0 7px;
+  }
+  .gps-act > button.gps-btn-sell {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (max-width: 374px) {
+  .gps-hdr-in {
+    gap: 8px 2px;
+  }
+  .gp-site .gps-logo {
+    font-size: 18px;
+    gap: 7px;
+  }
+  .gps-act > a,
+  .gps-act > button {
+    padding: 0 6px;
+  }
+  .gps-act > button.gps-btn-sell {
+    padding: 0 7px;
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gps-tk,
+  .gps-pop,
+  .gps-mega,
+  .gps-wt::after,
+  .gps-mm-panel,
+  .gps-mm-ov {
+    transition: none;
+  }
+  .gps-livedot,
+  .gps-cookie,
+  .gps-picking,
+  .gps-enter,
+  .gps-enter .gps-wt,
+  .gps-enter .gps-wt.on::after,
+  .gps-enter .gps-wt.on .gps-wt-ck {
+    animation: none;
+  }
+}
+
+/* ---------- footer app band and newsletter worlds ---------- */
+.gp-site .gps-apps{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:16px}
+.gp-site .gps-app{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 18px 0 14px;border-radius:12px;background:#1a1a18;color:#fff;font-weight:800;font-size:16px;line-height:1.05;cursor:default}
+.gp-site .gps-app small{display:block;font-size:10.5px;font-weight:500;opacity:.8}
+.gp-site .gps-qr{display:grid;place-items:center;width:52px;height:52px;padding:5px;border-radius:10px;background:#fff;border:1px solid var(--ln)}
+.gp-site .gps-qr svg{width:100%;height:100%}
+.gp-site .gps-nl-wd{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gp-site .gps-nl-wd label{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 13px;border:1px solid var(--ln);border-radius:999px;background:#fff;font-size:13.5px;color:var(--tx);cursor:pointer}
+.gp-site .gps-nl-wd input{width:16px;height:16px;accent-color:#1a1a18;margin:0}
+
+/* utility strip links with icons */
+.gps-util-r a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  font-weight: 500;
+}
+@media (max-width: 1180px) {
+  .gps-util-r {
+    gap: 14px;
+  }
+  .gps-util-l {
+    display: none;
+  }
+  .gps-util-in {
+    justify-content: flex-end;
+  }
+}
+@media (max-width: 860px) {
+  .gps-util-r a {
+    display: none;
+  }
+  .gps-util-l {
+    display: block;
+  }
+}
+
+/* ---------- mega menu (from gp-pdp.css) ---------- */
+.gps-mi {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.gp-site .gps-mi.first > .gps-ci {
+  padding-left: 0;
+}
+.gp-site .gps-mi:hover > .gps-ci {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+.gps-mg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 60;
+  background: #fff;
+  border: 1px solid var(--ln);
+  border-top: 0;
+  border-radius: 0 0 16px 16px;
+  box-shadow: 0 30px 60px -30px rgba(20, 20, 18, 0.35);
+  padding: 24px 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 28px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s, visibility 0.15s;
+  transition-delay: 0.08s;
+}
+.gps-mi:hover > .gps-mg,
+.gps-mi:has(> .gps-ci:focus-visible) > .gps-mg,
+.gps-mi .gps-mg:focus-within {
+  opacity: 1;
+  visibility: visible;
+}
+.gps-mi.shut > .gps-mg {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: none;
+}
+.gps-mg-h {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ln2);
+}
+.gps-mg-h .ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--c);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+.gps-mg-h b {
+  font-size: 14px;
+  color: var(--c);
+}
+.gps-mg-h small {
+  display: block;
+  font-size: 12px;
+  color: var(--mu);
+}
+.gps-mg-col ul {
+  columns: 3;
+  column-gap: 32px;
+}
+.gps-mg-col li {
+  break-inside: avoid;
+}
+.gp-site .gps-mg-col li a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 13.5px;
+  color: var(--tx);
+}
+.gp-site .gps-mg-col li a:hover {
+  color: var(--c);
+  text-decoration: underline;
+}
+.gps-mg-promo {
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  height: 220px;
+  display: block;
+}
+.gps-mg-promo .gpw-ph {
+  position: absolute;
+  inset: 0;
+}
+.gps-mg-promo > span:last-child {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 40px 16px 14px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+}
+.gps-mg-promo small {
+  display: block;
+  font-weight: 500;
+  font-size: 12.5px;
+  opacity: 0.85;
+}
+@media (max-width: 1439px) {
+  .gp-site .gps-cat-in .gps-ci {
+    padding-inline: 9px;
+    font-size: 13.5px;
+  }
+}
+@media (max-width: 1239px) {
+  .gps-cat-in {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .gps-mg {
+    display: none;
+  }
+}
+
+
+/* ---------- photo box used in the mega menu (from gp-world.css) ---------- */
+.gpw-ph {
+  position: relative;
+  overflow: hidden;
+  background: #efede8;
+}
+.gpw-ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* ---------- header-only mode (SiteHeaderShell) ----------
+   Only the header carries .gp-site here; page bodies keep their own design.
+   display: contents lets the sticky header stick along the whole page. */
+.gp-site {
+  --gps-font: 'Inter';
+  --gps-font-tight: 'Inter Tight';
+}
+.gp-site.gp-site--bar,
+.gp-site.gp-site--scope {
+  display: contents;
+}
+/* retail: the old left rail is replaced by the shared header */
+.gp-retail:has(> .gp-site--bar) {
+  --gp-rail: 0px;
+  --gp-railw: 0px;
+}
+/* social: the old top bar and side menu are gone, so the page column centres */
+.gs.gs--site {
+  min-height: 0;
+  --petrol: #16936d;
+  --petrol-2: #0f7a5a;
+  --petrol-soft: #e2f3ec;
+}
+.gs--site .g-main--site {
+  width: min(1360px, calc(100% - 80px));
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+@media (max-width: 760px) {
+  .gs--site .g-main--site {
+    width: calc(100% - 32px);
+  }
+}
+
+/* TR / EN toggle on smaller screens */
+@media (max-width: 860px) {
+  .gp-site .gps-lang { margin-right: 4px; }
+  .gp-site .gps-lang button { min-width: 32px; padding: 0 7px; }
+}
+/* phones: the header row has no room, so the switch lives in the menu drawer */
+@media (max-width: 560px) {
+  .gp-site .gps-acts > .gps-lang { display: none; }
+}
+.gp-site .gps-mm-lang {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ln);
+  font-weight: 700;
+  color: var(--ink);
+}
+.gp-site .gps-mm-lang .gps-lang { margin-right: 0; }
+
+/* Wholesale drag carousels size their direct children; the storefront card
+   sits one level down, inside a display: contents scope. */
+.wholesale-theme .ws-carousel-track > .gp-site--scope > * {
+  flex: 0 0 var(--ws-slide, 240px);
+  max-width: var(--ws-slide, 240px);
+  scroll-snap-align: start;
+}
+
+/* ---------- left icon rail for the three worlds (WorldRail) ---------- */
+.gpr-wrap {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: start;
+  /* the rail's divider runs the full height of the page */
+  background: linear-gradient(to right, transparent 91px, #f0eeea 91px, #f0eeea 92px, transparent 92px);
+}
+.gpr-main { min-width: 0; }
+/* pinned under the sticky 76px header, like the classic social side menu */
+.gpr {
+  position: sticky;
+  top: 76px;
+  height: calc(100vh - 76px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.gpr::-webkit-scrollbar { display: none; }
+.gpr-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 8px 24px;
+}
+.gpr-grp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+.gpr-grp + .gpr-grp {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #e7e5e0;
+}
+.gpr-it {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 76px;
+  padding: 4px 2px 6px;
+  border-radius: 12px;
+  color: #6b6a65;
+  text-decoration: none;
+  text-align: center;
+  transition: color .15s;
+}
+.gpr-ico {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  color: #2b2b28;
+  transition: background .15s, color .15s;
+}
+.gpr-lb {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+}
+.gpr-it:hover .gpr-ico { background: #f5f4f0; }
+.gpr-it:hover { color: #1a1a18; }
+.gpr-it[aria-current='page'] { color: var(--gp-acc, #1a1a18); }
+.gpr-it[aria-current='page'] .gpr-ico {
+  background: var(--gp-acc-soft, #f0eeea);
+  color: var(--gp-acc, #1a1a18);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .04);
+}
+.gpr-it[aria-current='page'] .gpr-lb { font-weight: 750; }
+.gpr-it:focus-visible { outline: 2px solid var(--gp-acc, #1a1a18); outline-offset: 2px; }
+.gpr-live {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e5484d;
+  box-shadow: 0 0 0 2px #fff;
+}
+.gpr-sell { margin-top: 14px; }
+.gpr-sell .gpr-ico { background: var(--gp-acc, #1a1a18); color: #fff; }
+.gpr-sell:hover .gpr-ico { background: var(--gp-acc-dk, #000); }
+.gpr-sell .gpr-lb { color: var(--gp-acc, #1a1a18); font-weight: 700; }
+/* social's page column already centres itself; give it the room beside the rail */
+.gpr-main .gs--site .g-main--site { width: min(1360px, calc(100% - 56px)); }
+@media (max-width: 760px) {
+  .gpr-wrap { grid-template-columns: minmax(0, 1fr); }
+  .gpr { display: none; }
+}
+
+/* social listing cards: near-black ink instead of green (Buy, swap badge) */
+.gp-site .gpw-card[data-w='s'] .gps-btn-s { background: #1a1a18; border-color: #1a1a18; color: #fff; }
+.gp-site .gpw-card[data-w='s'] .gps-btn-s:hover { background: #000; }
+.gp-site .gpw-card[data-w='s'] .gpw-bd-s { background: #1a1a18; color: #fff; }
+
+/* ---------- 'This product in three worlds' box (Ways), from the reference gp-pdp.css ---------- */
+.gpd-ways {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ln2);
+}
+.gpd-ways-h {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.gpd-ways-g {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.gpd-way {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 138px;
+  padding: 13px 13px 12px;
+  background: #fff;
+  border: 1.5px solid var(--ln);
+  border-radius: 14px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.gpd-way:hover {
+  border-color: var(--c);
+  box-shadow: 0 12px 26px -18px rgba(20, 20, 18, 0.5);
+}
+.gpd-way.here {
+  border-color: var(--c);
+  background: var(--tint);
+}
+.gpd-way-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gpd-way-h .ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--c);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.gpd-way-h b {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--c);
+}
+.gpd-way-p {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-top: 3px;
+}
+.gpd-way-s {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--mu);
+}
+.gpd-way-go {
+  margin-top: auto;
+  padding-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--c);
+}
+
+/* tabs and the part below the fold */
+@media (max-width: 560px) {
+  .gpd-way {
+    min-height: 0;
+    padding: 11px 10px;
+  }
+  .gpd-way-h b {
+    font-size: 13.5px;
+  }
+  .gpd-way-h .ico {
+    display: none;
+  }
+  .gpd-way-p {
+    font-size: 15px;
+  }
+}
+
+/* social: every page starts right under the Retail button of the header switcher
+   (--g-start is measured by the social shell; without it pages stay centred) */
+@media (min-width: 761px) {
+  .gs--site .g-main--site.g-main--aligned > * {
+    margin-left: var(--g-start);
+    margin-right: auto;
+  }
+}

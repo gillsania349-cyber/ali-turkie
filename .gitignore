@@ -1,0 +1,69 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+/playwright-report
+/test-results
+
+# next.js
+/.next/
+/backend/node_modules
+/backend/dist
+/out/
+
+# production
+/build
+
+# exported catalog backup (large)
+/data-export/
+
+# ODT conversion temp artifacts
+/agreement/_odt_extract/
+/agreement/_odt_images/
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# Design references, client documents and old handover files — kept locally, not part of the app
+/alihtml templates/
+/asimsuggested htmls/
+/agreement/
+/otherdeveloper/
+/sampleproducts/
+/sample-product-data*.json
+/TEST_PRODUCT_INSTRUCTIONS.md
+/tmp-ws-hero.png
+/New folder/
+/docs/*.pdf
+/docs/claude-gaps-wholesale-retail.md
+/docs/wholesale-html-mapping.md
+
+# local tool archive
+/.claude.zip
