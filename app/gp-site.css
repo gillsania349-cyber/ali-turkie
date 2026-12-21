@@ -67,6 +67,11 @@
   width: var(--gps-wrap);
   margin: 0 auto;
 }
+/* Wholesale home: the home-page sections reused there bring their own .gps-wrap, but .ws-home-wrap
+   already insets them to the header's edges, so they take its full width instead of a second inset. */
+.wholesale-theme .ws-home-wrap .gp-site .gps-wrap {
+  width: 100%;
+}
 .gp-site .gps-tight {
   font-family: var(--gps-font-tight), 'Inter Tight', Inter, sans-serif;
   letter-spacing: -0.02em;
@@ -2416,6 +2421,29 @@
 .gpr-sell .gpr-lb { color: var(--gp-acc, #1a1a18); font-weight: 700; }
 /* social's page column already centres itself; give it the room beside the rail */
 .gpr-main .gs--site .g-main--site { width: min(1360px, calc(100% - 56px)); }
+
+/* Every retail and social section starts at the header's left edge (the logo) and ends at its right
+   edge (the cart). --gpr-l / --gpr-r are measured by GprMain in SiteHeaderShell; the fallbacks
+   approximate them for the first paint. */
+@media (min-width: 761px) {
+  .gpr-main {
+    --gpr-l-fb: max(16px, calc((100vw - min(1360px, 100vw - 80px)) / 2 - 92px));
+    --gpr-r-fb: max(16px, calc((100vw - min(1360px, 100vw - 80px)) / 2));
+  }
+  .gp-retail .gpr-main,
+  .gp-retail .gpr-main .gp-auth-shell {
+    --gp-inline: var(--gpr-l, var(--gpr-l-fb));
+    --gp-inline-r: var(--gpr-r, var(--gpr-r-fb));
+  }
+  .gpr-main .gs--site .g-main--site {
+    width: auto;
+    margin: 0;
+    padding-left: var(--gpr-l, var(--gpr-l-fb));
+    padding-right: var(--gpr-r, var(--gpr-r-fb));
+  }
+  /* the feed and its side column span the header's full width */
+  .gpr-main .gs--site .g-main--site .g-home { max-width: none; }
+}
 @media (max-width: 760px) {
   .gpr-wrap { grid-template-columns: minmax(0, 1fr); }
   .gpr { display: none; }

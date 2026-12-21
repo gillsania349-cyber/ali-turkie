@@ -424,7 +424,7 @@
 /* Topbar */
 .gp-retail .gp-topbar {
   background: var(--surf);
-  padding: 0 var(--gp-inline);
+  padding: 0 var(--gp-inline-r, var(--gp-inline)) 0 var(--gp-inline);
   height: 72px;
   display: flex;
   align-items: center;
@@ -642,7 +642,7 @@
 /* Cat nav */
 .gp-retail .gp-cat-nav {
   background: var(--surf);
-  padding: 0 var(--gp-inline);
+  padding: 0 var(--gp-inline-r, var(--gp-inline)) 0 var(--gp-inline);
   display: flex;
   justify-content: flex-start;
   gap: 22px;
@@ -732,7 +732,7 @@
   max-width: none;
   width: 100%;
   margin: 0;
-  padding: 26px var(--gp-inline) 18px;
+  padding: 26px var(--gp-inline-r, var(--gp-inline)) 18px var(--gp-inline);
   box-sizing: border-box;
 }
 
@@ -775,7 +775,7 @@
   max-width: none;
   width: 100%;
   margin: 0;
-  padding: 0 var(--gp-inline) 40px;
+  padding: 0 var(--gp-inline-r, var(--gp-inline)) 40px var(--gp-inline);
   box-sizing: border-box;
 }
 
@@ -1504,7 +1504,7 @@
 /* Footer — colors/tokens from retail HTML mock only */
 .gp-retail .gp-site-footer {
   margin: 56px 0 0;
-  padding: 0 var(--gp-inline) 28px;
+  padding: 0 var(--gp-inline-r, var(--gp-inline)) 28px var(--gp-inline);
   font-size: 12.5px;
   color: var(--muted);
   display: flex;
@@ -2158,7 +2158,7 @@ html.gp-modal-open body {
     align-items: center;
     row-gap: 8px;
     column-gap: 8px;
-    padding: 8px var(--gp-inline) 10px;
+    padding: 8px var(--gp-inline-r, var(--gp-inline)) 10px var(--gp-inline);
   }
 
   .gp-retail .gp-logo {
@@ -2203,7 +2203,7 @@ html.gp-modal-open body {
 
   .gp-retail .gp-cat-nav {
     justify-content: flex-start;
-    padding: 0 var(--gp-inline);
+    padding: 0 var(--gp-inline-r, var(--gp-inline)) 0 var(--gp-inline);
     gap: 18px;
     height: 44px;
     -webkit-overflow-scrolling: touch;
@@ -3138,7 +3138,7 @@ html.gp-modal-open body {
 
 /* Product detail page */
 .gp-retail .gp-pd-page {
-  padding-inline: var(--gp-inline);
+  padding-inline: var(--gp-inline) var(--gp-inline-r, var(--gp-inline));
 }
 
 .gp-retail .gp-pd-crumbs {
@@ -3741,7 +3741,7 @@ html.gp-modal-open body {
 }
 
 .gp-retail .gp-bs-wrap {
-  padding-inline: var(--gp-inline);
+  padding-inline: var(--gp-inline) var(--gp-inline-r, var(--gp-inline));
 }
 
 .gp-retail .gp-bs-head {

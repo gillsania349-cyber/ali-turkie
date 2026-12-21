@@ -3,7 +3,7 @@
 /* Match navbar / categories: one shared content width on the page shell */
 .gp-retail main.gp-home.gp-page {
   padding-left: var(--gp-inline);
-  padding-right: var(--gp-inline);
+  padding-right: var(--gp-inline-r, var(--gp-inline));
   box-sizing: border-box;
   max-width: none;
 }

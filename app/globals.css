@@ -1533,7 +1533,6 @@ a[aria-disabled='true'] {
 .wholesale-theme .ws-home-wrap {
   padding-top: 1.5rem;
 }
-
 .wholesale-theme .ws-home-points {
   display: grid;
   grid-template-columns: 1fr;
@@ -3161,7 +3160,9 @@ a[aria-disabled='true'] {
 .ws-drawer-ghost:hover { border-color: var(--gp-acc-lite, #e7b6c8); background: #f8f0f3; }
 
 /* Drag carousel (components/wholesale/ui/DragCarousel.tsx) */
-.wholesale-theme .ws-carousel { margin-bottom: 2.25rem; }
+.wholesale-theme .ws-carousel { margin-top: 4rem; margin-bottom: 2.25rem; }
+/* back-to-back carousels (catalog, then fixed packs) keep just the bottom gap between them */
+.wholesale-theme .ws-carousel + .ws-carousel { margin-top: 0; }
 
 .wholesale-theme .ws-carousel-hdr {
   display: flex;
@@ -4438,6 +4439,8 @@ a[aria-disabled='true'] {
   gap: 1.5rem;
   align-items: start;
   scroll-margin-top: 9rem;
+  /* room before "Why sell on Gedikpaşa?" */
+  margin-bottom: 5rem;
 }
 
 @media (min-width: 1024px) {

@@ -452,8 +452,8 @@ function SellParam({ onOpen }: { onOpen: () => void }) {
 }
 
 /**
- * Lines every social page up with the Retail button of the header switcher: measures how far that
- * button sits from the main column's left edge and hands it to the CSS as --g-start.
+ * Lines every social page up with the header's left edge (the logo): measures how far that
+ * edge sits from the main column's left edge and hands it to the CSS as --g-start.
  */
 function useAlignUnderRetail(enabled: boolean) {
   const ref = useRef<HTMLElement>(null);
@@ -461,7 +461,7 @@ function useAlignUnderRetail(enabled: boolean) {
     const main = ref.current;
     if (!enabled || !main) return;
     const update = () => {
-      const pill = document.querySelector<HTMLElement>('.gps-wsw-it[data-w="p"]');
+      const pill = document.querySelector<HTMLElement>('.gps-hdr-in');
       if (!pill) {
         main.classList.remove('g-main--aligned');
         return;

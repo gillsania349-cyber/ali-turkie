@@ -4,7 +4,7 @@
   max-width: none;
   width: 100%;
   margin: 0 0 56px;
-  padding: 0 var(--gp-inline);
+  padding: 0 var(--gp-inline-r, var(--gp-inline)) 0 var(--gp-inline);
   display: flex;
   gap: 0;
   align-items: flex-start;

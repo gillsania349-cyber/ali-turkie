@@ -1,7 +1,7 @@
 /* Categories page — sidebar + tiles / deals grid */
 
 .gp-retail .gp-cats {
-  padding: 20px var(--gp-inline) 48px;
+  padding: 20px var(--gp-inline-r, var(--gp-inline)) 48px var(--gp-inline);
   max-width: none;
   /* keep the sidebar offset from .gp-page (left margin / width) */
   margin-top: 0;
