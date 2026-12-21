@@ -2332,14 +2332,16 @@
 /* ---------- left icon rail for the three worlds (WorldRail) ---------- */
 .gpr-wrap { display: block; }
 .gpr-main { min-width: 0; }
-/* full-height rail fixed to the left edge of the screen; the page moves right by its width */
+/* The rail is fixed to the left edge of the screen. It starts right under the logo/search row (beside the
+   Wholesale · Retail · Social row) and runs to the bottom; it follows the sticky header while scrolling.
+   The page beside it lines up with the header (logo … cart). Values come from GprMain. */
 .gpr {
   position: fixed;
-  top: 0;
   left: 0;
+  top: var(--gpr-top, 112px);
   bottom: 0;
   width: 92px;
-  z-index: 60;
+  z-index: 40;
   background: #fff;
   border-right: 1px solid #ecebe6;
   overflow-y: auto;
@@ -2347,17 +2349,21 @@
   font-family: 'Inter', system-ui, sans-serif;
 }
 @media (min-width: 761px) {
-  body:has(.gpr-wrap) { padding-left: 92px; }
-  /* retail centres its sections on the window width minus the rail */
-  .gp-retail:has(.gpr-wrap) { --gp-railw: 92px; }
+  .gpr-main {
+    --gpr-hl-fb: max(12px, calc((100vw - min(1360px, 100vw - 80px)) / 2));
+    /* at least the rail plus a gap; on wide screens the logo's left edge */
+    padding-left: max(116px, var(--gpr-hl, var(--gpr-hl-fb)));
+    padding-right: var(--gpr-hr, var(--gpr-hl-fb));
+  }
+  /* the Wholesale · Retail · Social row keeps clear of the rail on narrower screens */
+  html:has(.gpr) .gps-catnav { padding-left: max(0px, calc(108px - var(--gpr-hl, 0px))); }
 }
 .gpr::-webkit-scrollbar { display: none; }
 .gpr-in {
-  min-height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 22px 8px 24px;
+  padding: 22px 0 24px;
 }
 .gpr-grp {
   display: flex;
@@ -2427,26 +2433,21 @@
 /* social's page column already centres itself; give it the room beside the rail */
 .gpr-main .gs--site .g-main--site { width: min(1360px, calc(100% - 56px)); }
 
-/* Every retail and social section starts at the header's left edge (the logo) and ends at its right
-   edge (the cart). --gpr-l / --gpr-r are measured by GprMain in SiteHeaderShell; the fallbacks
-   approximate them for the first paint. */
+/* Sections inside the page column need no side space of their own: the column already lines up with
+   the header (see .gpr-wrap). */
 @media (min-width: 761px) {
-  .gpr-main {
-    --gpr-l-fb: max(16px, calc((100vw - min(1360px, 100vw - 80px)) / 2 - 92px));
-    --gpr-r-fb: max(16px, calc((100vw - min(1360px, 100vw - 80px)) / 2));
-  }
   .gp-retail .gpr-main,
   .gp-retail .gpr-main .gp-auth-shell {
-    --gp-inline: var(--gpr-l, var(--gpr-l-fb));
-    --gp-inline-r: var(--gpr-r, var(--gpr-r-fb));
+    --gp-inline: 0px;
+    --gp-inline-r: 0px;
   }
   .gpr-main .gs--site .g-main--site {
     width: auto;
     margin: 0;
-    padding-left: var(--gpr-l, var(--gpr-l-fb));
-    padding-right: var(--gpr-r, var(--gpr-r-fb));
+    padding-left: 0;
+    padding-right: 0;
   }
-  /* the feed and its side column span the header's full width */
+  /* the feed and its side column span the rest of the header's width */
   .gpr-main .gs--site .g-main--site .g-home { max-width: none; }
 }
 @media (max-width: 760px) {

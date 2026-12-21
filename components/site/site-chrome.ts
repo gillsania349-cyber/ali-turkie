@@ -39,6 +39,14 @@ const PANEL_PATTERNS: RegExp[] = [
   /^\/social\/exchange\/manage(\/|$)/,
 ];
 
+/** Sign-in and sign-up pages: shown on their own, without the storefront header, rail and footer. */
+const AUTH_PATTERNS: RegExp[] = [/^\/auth(\/|$)/, /^\/(retail|wholesale|social)\/(signin|signup|login)(\/|$)/];
+
+export function isAuthPath(pathname: string | null | undefined) {
+  const p = pathname || '';
+  return AUTH_PATTERNS.some((re) => re.test(p));
+}
+
 export function isPanelPath(pathname: string | null | undefined) {
   const p = pathname || '';
   return PANEL_PATTERNS.some((re) => re.test(p));

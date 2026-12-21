@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { useInPanel } from '@/components/dashboard/panel-embed-context';
-import { LAST_WORLD_KEY, SiteChromeContext, isPanelPath, type World } from './site-chrome';
+import { LAST_WORLD_KEY, SiteChromeContext, isAuthPath, isPanelPath, type World } from './site-chrome';
 import SiteHeader from './SiteHeader';
 import CookieBanner from './CookieBanner';
 import SiteFooter from './SiteFooter';
@@ -12,32 +12,34 @@ import '@/app/gp-site.css';
 import '@/app/gp-skin.css';
 
 /**
- * The page column beside the left icon rail. Measures where the header's content (logo … cart) starts
- * and ends, relative to this column, and hands it to the CSS as --gpr-l / --gpr-r, so every retail and
- * social section lines up with the header instead of centring in the space beside the rail.
+ * The page column beside the left icon rail. The rail is fixed to the left edge of the screen and starts
+ * right under the logo/search row (beside the Wholesale · Retail · Social row). This measures the header
+ * and hands the CSS --gpr-top (where the rail starts), --gpr-hl / --gpr-hr (the header content's side
+ * gaps, so the page lines up with the logo and the cart).
  */
 function GprMain({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const main = ref.current;
-    if (!main) return;
+    const root = document.documentElement;
     const update = () => {
-      const hdr = document.querySelector<HTMLElement>('.gps-hdr-in');
-      if (!hdr) return;
-      const h = hdr.getBoundingClientRect();
-      const m = main.getBoundingClientRect();
-      // never closer than 16px to the rail or the window edge
-      main.style.setProperty('--gpr-l', `${Math.max(16, Math.round(h.left - m.left))}px`);
-      main.style.setProperty('--gpr-r', `${Math.max(16, Math.round(m.right - h.right))}px`);
+      const inner = document.querySelector<HTMLElement>('.gps-hdr-in');
+      const bar = document.querySelector<HTMLElement>('.gps-hdr');
+      if (inner) {
+        const h = inner.getBoundingClientRect();
+        root.style.setProperty('--gpr-hl', `${Math.round(h.left)}px`);
+        root.style.setProperty('--gpr-hr', `${Math.max(16, Math.round(root.clientWidth - h.right))}px`);
+      }
+      if (bar) root.style.setProperty('--gpr-top', `${Math.max(0, Math.round(bar.getBoundingClientRect().bottom))}px`);
     };
     update();
     const ro = new ResizeObserver(update);
-    ro.observe(main);
-    ro.observe(document.documentElement);
+    ro.observe(root);
     window.addEventListener('resize', update);
+    window.addEventListener('scroll', update, { passive: true });
     return () => {
       ro.disconnect();
       window.removeEventListener('resize', update);
+      window.removeEventListener('scroll', update);
     };
   }, []);
   return (
@@ -79,6 +81,9 @@ export default function SiteHeaderShell({
     }
   }, [world, panel]);
   if (panel) return <>{children}</>;
+  // Sign-in and sign-up pages stand alone: no header, rail or footer (the old section navbars stay
+  // hidden too, because the chrome context is still on).
+  if (isAuthPath(pathname)) return <SiteChromeContext.Provider value>{children}</SiteChromeContext.Provider>;
   if (full) {
     return (
       <SiteChromeContext.Provider value>
@@ -103,8 +108,8 @@ export default function SiteHeaderShell({
       </div>
       {/* the landing page's colours and fonts for the section (see gp-skin.css) */}
       <div className="gp-skin" data-world={world || 'home'}>
-        {world === 'p' || world === 's' ? (
-          // left icon rail (retail and social only) beside the page (see WorldRail / .gpr in gp-site.css)
+        {world ? (
+          // left icon rail (wholesale, retail and social) beside the page (see WorldRail / .gpr in gp-site.css)
           <div className="gpr-wrap" data-w={world}>
             <WorldRail world={world} />
             <GprMain>{children}</GprMain>
