@@ -860,95 +860,379 @@ export class SellerService implements OnModuleInit {
     return this.retailProduct(id);
   }
 
+  // ── Wholesale → retail import ─────────────────────────────────────────────
+  // A retailer can list in their retail shop (a) their own wholesale products and
+  // (b) products they bought on the wholesale side. Bought stock comes from paid
+  // order lines; each line is moved once (retail_wholesale_imports), so a reorder
+  // adds stock to the same retail product instead of creating a duplicate.
+
+  /** Wholesale order statuses that mean the goods were paid for. */
+  private static readonly BOUGHT_STATUSES = ['confirmed', 'processing', 'shipped', 'delivered', 'completed'];
+
+  /** Default markup when the wholesaler gave no suggested retail price. */
+  private static readonly DEFAULT_MARKUP = 1.5;
+
+  /**
+   * Paid wholesale order lines of this account that are not in a retail product yet,
+   * with the pieces bought per `color:X|size:Y` combination.
+   */
+  private async boughtLines(accountId: string, productId?: string) {
+    const params: unknown[] = [accountId, SellerService.BOUGHT_STATUSES];
+    let productFilter = '';
+    if (productId) {
+      params.push(productId);
+      productFilter = `AND (i.item->>'productId') = $3`;
+    }
+    const rows = await this.db.query(
+      `SELECT o.id AS order_id, o.order_number, (i.ord - 1)::int AS line_index, i.item
+         FROM local_wholesale_orders o
+         CROSS JOIN LATERAL jsonb_array_elements(
+           CASE WHEN jsonb_typeof(o.payload->'items') = 'array' THEN o.payload->'items' ELSE '[]'::jsonb END
+         ) WITH ORDINALITY AS i(item, ord)
+        WHERE o.account_id::text = $1 AND o.status = ANY($2)
+          AND NOT EXISTS (
+            SELECT 1 FROM retail_wholesale_imports x WHERE x.order_id = o.id AND x.line_index = (i.ord - 1)::int
+          )
+          ${productFilter}
+        ORDER BY o.created_at`,
+      params,
+    );
+    // Fixed packs: the pack's own colour/size split, used when an order line has none saved.
+    const packIds = [...new Set(rows.rows.map((r: any) => String(r.item?.packSizeId || '')).filter((id) => /^[0-9a-f-]{36}$/i.test(id)))];
+    const packs = packIds.length
+      ? await this.db.query(`SELECT id, has_fixed_quantities, variants FROM wholesale_product_pack_sizes WHERE id = ANY($1::uuid[])`, [packIds])
+      : { rows: [] as any[] };
+    const packById = new Map(packs.rows.map((p: any) => [String(p.id), p]));
+
+    return rows.rows
+      .map((r: any) => {
+        const item = r.item || {};
+        const packCount = Math.max(0, Math.floor(num(item.quantity)));
+        const perPack = Math.max(0, Math.floor(num(item.packQuantity)));
+        const raw: Record<string, number> = {};
+        const sel = item.selectedVariations && typeof item.selectedVariations === 'object' ? item.selectedVariations : {};
+        for (const [key, v] of Object.entries(sel)) {
+          const n = Math.floor(num(v));
+          if (key.includes(':') && n > 0) raw[key] = (raw[key] || 0) + n;
+        }
+        let rawSum = Object.values(raw).reduce((a, b) => a + b, 0);
+        // No split saved on the line: take it from a fixed pack whose lines add up to the pack.
+        if (rawSum === 0) {
+          const pack: any = packById.get(String(item.packSizeId || ''));
+          const lines = Array.isArray(pack?.variants) ? pack.variants : [];
+          const fixedSum = lines.reduce((s: number, v: any) => s + Math.max(0, Math.floor(num(v.fixedQuantity))), 0);
+          if (pack?.has_fixed_quantities && fixedSum > 0 && fixedSum === perPack) {
+            for (const v of lines) {
+              const n = Math.floor(num(v.fixedQuantity));
+              if (n > 0 && v.color != null && v.size != null) raw[`color:${v.color}|size:${v.size}`] = (raw[`color:${v.color}|size:${v.size}`] || 0) + n;
+            }
+            rawSum = fixedSum;
+          }
+        }
+        // Counts are per package for fixed packs (sum = pieces per pack), totals for mixed ones.
+        const perPackCounts = packCount > 1 && rawSum === perPack;
+        const multiplier = perPackCounts ? packCount : 1;
+        const breakdown: Record<string, number> = {};
+        for (const [key, n] of Object.entries(raw)) breakdown[key] = n * multiplier;
+        const split = Object.values(breakdown).reduce((a, b) => a + b, 0);
+        const pieces = split > 0 ? split : packCount * Math.max(1, perPack);
+        return {
+          orderId: String(r.order_id),
+          orderNumber: r.order_number as string | null,
+          lineIndex: Number(r.line_index),
+          productId: String(item.productId || ''),
+          pieces,
+          breakdown,
+          unitPrice: num(item.unitPrice),
+        };
+      })
+      .filter((l) => /^[0-9a-f-]{36}$/i.test(l.productId) && l.pieces > 0);
+  }
+
+  /** Suggested shop price: the wholesaler's suggested retail price, else cost plus the default markup. */
+  private suggestedRetailPrice(suggested: unknown, unitCost: number) {
+    const s = num(suggested);
+    if (s > 0) return s;
+    if (unitCost <= 0) return null;
+    return Math.ceil((unitCost * SellerService.DEFAULT_MARKUP) / 5) * 5;
+  }
+
+  private async linkedRetailProduct(retailBrandId: string, wholesaleProductId: string) {
+    const rows = await this.db.query(
+      `SELECT id, slug, stock_quantity, retail_price FROM retail_products
+        WHERE retail_brand_id = $1 AND source_wholesale_product_id = $2 AND (deleted_at IS NULL OR deleted_at = '')
+        ORDER BY created_at LIMIT 1`,
+      [retailBrandId, wholesaleProductId],
+    );
+    return rows.rows[0] || null;
+  }
+
   async importableWholesale(accountId: string) {
     const wholesale = await this.findBrand('wholesale_brands', accountId);
     const retail = await this.findBrand('retail_brands', accountId);
     const hasWholesaleBrand = Boolean(wholesale && String(wholesale.status).toLowerCase() === 'approved');
     const hasRetailBrand = Boolean(retail && String(retail.status).toLowerCase() === 'approved');
-    if (!hasWholesaleBrand || !hasRetailBrand) {
-      return { products: [], hasWholesaleBrand, hasRetailBrand };
-    }
-    const rows = await this.db.query(
-      `SELECT p.*,
-              (SELECT image_url FROM wholesale_product_images i WHERE i.product_id = p.id ORDER BY is_primary DESC NULLS LAST, display_order LIMIT 1) AS primary_image,
-              r.id AS imported_id, r.slug AS imported_slug
-       FROM wholesale_products p
-       LEFT JOIN retail_products r ON r.source_wholesale_product_id = p.id AND r.retail_brand_id = $2
-       WHERE p.wholesale_brand_id = $1 AND (p.deleted_at IS NULL OR p.deleted_at = '')
-       ORDER BY p.created_at DESC NULLS LAST`,
-      [wholesale.id, retail.id],
-    );
+
+    // (a) the seller's own wholesale products
     const products = [];
-    for (const row of rows.rows) {
-      const packs = await this.db.query(
-        `SELECT id, label, quantity, pack_price, unit_price FROM wholesale_product_pack_sizes WHERE product_id=$1 ORDER BY display_order`,
-        [row.id],
-      ).catch(() => ({ rows: [] }));
-      products.push({
-        id: row.id,
-        name: row.name,
-        slug: row.slug,
-        sku: row.sku,
-        wholesalePrice: num(row.wholesale_price),
-        suggestedRetailPrice: row.retail_price == null ? null : num(row.retail_price),
-        status: row.status,
-        stockQuantity: num(row.stock_quantity),
-        primaryImage: rewriteUrl(row.primary_image),
-        packSizes: packs.rows.map((pack) => ({
-          id: pack.id,
-          label: pack.label,
-          quantity: num(pack.quantity),
-          packPrice: num(pack.pack_price),
-          unitPrice: pack.unit_price == null ? null : num(pack.unit_price),
-        })),
-        hasPacks: packs.rows.length > 0,
-        alreadyImported: Boolean(row.imported_id),
-        importedRetailProduct: row.imported_id ? { id: row.imported_id, slug: row.imported_slug } : null,
-      });
+    if (hasWholesaleBrand && hasRetailBrand) {
+      const rows = await this.db.query(
+        `SELECT p.*,
+                (SELECT image_url FROM wholesale_product_images i WHERE i.product_id = p.id ORDER BY is_primary DESC NULLS LAST, display_order LIMIT 1) AS primary_image,
+                r.id AS imported_id, r.slug AS imported_slug
+         FROM wholesale_products p
+         LEFT JOIN retail_products r ON r.source_wholesale_product_id = p.id AND r.retail_brand_id = $2
+              AND (r.deleted_at IS NULL OR r.deleted_at = '')
+         WHERE p.wholesale_brand_id = $1 AND (p.deleted_at IS NULL OR p.deleted_at = '')
+         ORDER BY p.created_at DESC NULLS LAST`,
+        [wholesale.id, retail.id],
+      );
+      for (const row of rows.rows) {
+        const packs = await this.db
+          .query(`SELECT id, label, quantity, pack_price, unit_price FROM wholesale_product_pack_sizes WHERE product_id=$1 ORDER BY display_order`, [row.id])
+          .catch(() => ({ rows: [] as any[] }));
+        products.push({
+          id: row.id,
+          name: row.name,
+          slug: row.slug,
+          sku: row.sku,
+          wholesalePrice: num(row.wholesale_price),
+          suggestedRetailPrice: row.retail_price == null ? null : num(row.retail_price),
+          status: row.status,
+          stockQuantity: num(row.stock_quantity),
+          primaryImage: rewriteUrl(row.primary_image),
+          packSizes: packs.rows.map((pack: any) => ({
+            id: pack.id,
+            label: pack.label,
+            quantity: num(pack.quantity),
+            packPrice: num(pack.pack_price),
+            unitPrice: pack.unit_price == null ? null : num(pack.unit_price),
+          })),
+          hasPacks: packs.rows.length > 0,
+          alreadyImported: Boolean(row.imported_id),
+          importedRetailProduct: row.imported_id ? { id: row.imported_id, slug: row.imported_slug } : null,
+        });
+      }
     }
-    return { products, hasWholesaleBrand, hasRetailBrand };
+
+    // (b) products bought from wholesalers: lines still to import, plus ones already in the shop
+    const lines = await this.boughtLines(accountId);
+    const importedIds = retail
+      ? (
+          await this.db.query(`SELECT DISTINCT wholesale_product_id FROM retail_wholesale_imports WHERE retail_brand_id = $1`, [retail.id])
+        ).rows.map((r: any) => String(r.wholesale_product_id))
+      : [];
+    const ownIds = new Set(products.map((p) => String(p.id)));
+    const ids = [...new Set([...lines.map((l) => l.productId), ...importedIds])];
+    const purchased = [];
+    if (ids.length) {
+      const rows = await this.db.query(
+        `SELECT p.id, p.name, p.slug, p.sku, p.wholesale_price, p.retail_price, b.display_name, b.brand_name,
+                (SELECT image_url FROM wholesale_product_images i WHERE i.product_id = p.id ORDER BY is_primary DESC NULLS LAST, display_order LIMIT 1) AS primary_image
+           FROM wholesale_products p
+           LEFT JOIN wholesale_brands b ON b.id = p.wholesale_brand_id
+          WHERE p.id = ANY($1::uuid[])`,
+        [ids],
+      );
+      for (const row of rows.rows) {
+        const mine = lines.filter((l) => l.productId === String(row.id));
+        const pieces = mine.reduce((s, l) => s + l.pieces, 0);
+        const breakdown: Record<string, number> = {};
+        for (const l of mine) for (const [k, n] of Object.entries(l.breakdown)) breakdown[k] = (breakdown[k] || 0) + n;
+        const cost = pieces > 0 ? mine.reduce((s, l) => s + l.unitPrice * l.pieces, 0) / pieces : num(row.wholesale_price);
+        const linked = retail ? await this.linkedRetailProduct(retail.id, row.id) : null;
+        purchased.push({
+          id: row.id,
+          name: row.name,
+          slug: row.slug,
+          sku: row.sku,
+          supplier: row.display_name || row.brand_name || null,
+          primaryImage: rewriteUrl(row.primary_image),
+          unitCost: Math.round(cost * 100) / 100,
+          suggestedRetailPrice: this.suggestedRetailPrice(row.retail_price, cost),
+          newPieces: pieces,
+          breakdown,
+          orders: [...new Set(mine.map((l) => l.orderNumber).filter(Boolean))],
+          isOwnProduct: ownIds.has(String(row.id)),
+          importedRetailProduct: linked ? { id: linked.id, slug: linked.slug, stockQuantity: num(linked.stock_quantity) } : null,
+        });
+      }
+      purchased.sort((a, b) => b.newPieces - a.newPieces);
+    }
+    return { products, purchased, hasWholesaleBrand, hasRetailBrand };
   }
 
   async importWholesale(accountId: string, body: any) {
     const retail = await this.findBrand('retail_brands', accountId);
-    if (!retail) throw new BadRequestException('Register a retail brand first');
-    const source = await this.db.query(`SELECT * FROM wholesale_products WHERE id=$1`, [body.wholesaleProductId]);
-    if (!source.rows[0]) throw new NotFoundException('Wholesale product not found');
+    if (!retail) throw new BadRequestException('Register a retail store first.');
+    const productId = String(body?.wholesaleProductId || '');
+    if (!/^[0-9a-f-]{36}$/i.test(productId)) throw new BadRequestException('Choose a product to import.');
+    const source = await this.db.query(`SELECT * FROM wholesale_products WHERE id = $1`, [productId]);
     const product = source.rows[0];
-    const slug = await this.uniqueSlug('retail_products', product.slug);
-    const inserted = await this.db.query(
-      `INSERT INTO retail_products (
-         id, retail_brand_id, name, slug, sku, description, short_description, retail_price, stock_quantity,
-         status, category_id, subcategory_id, sale_percentage, source_wholesale_product_id, source_wholesale_slug,
-         is_auto_imported, created_at, updated_at
-       ) VALUES (
-         gen_random_uuid(), $1,$2,$3,$4,$5,$6,$7,$8,'draft',$9,$10,$11,$12,$13,true, now(), now()
-       ) RETURNING *`,
-      [
-        retail.id,
-        product.name,
-        slug,
-        product.sku,
-        product.description,
-        product.short_description,
-        num(body.retailPrice ?? product.retail_price ?? product.wholesale_price),
-        num(body.quantity ?? product.stock_quantity),
-        product.category_id,
-        product.subcategory_id,
-        product.sale_percentage,
-        product.id,
-        product.slug,
-      ],
-    );
-    const images = await this.db.query(`SELECT * FROM wholesale_product_images WHERE product_id=$1`, [product.id]);
-    for (const image of images.rows) {
-      await this.db.query(
-        `INSERT INTO retail_product_images (id, product_id, image_url, display_order, is_primary, alt_text, created_at)
-         VALUES (gen_random_uuid(), $1,$2,$3,$4,$5, now())`,
-        [inserted.rows[0].id, image.image_url, image.display_order || 0, Boolean(image.is_primary), image.alt_text || null],
-      );
+    if (!product) throw new NotFoundException('Wholesale product not found');
+    const fromPurchases = body?.source === 'purchased';
+
+    let pieces = 0;
+    let unitCost = 0;
+    const breakdown: Record<string, number> = {};
+    let lines: Awaited<ReturnType<SellerService['boughtLines']>> = [];
+    if (fromPurchases) {
+      lines = await this.boughtLines(accountId, productId);
+      if (!lines.length) {
+        const done = await this.linkedRetailProduct(retail.id, productId);
+        if (done) throw new BadRequestException('Everything you bought of this product is already in your shop.');
+        throw new ForbiddenException('You can only import products you bought on Gedikpaşa Wholesale.');
+      }
+      for (const l of lines) {
+        pieces += l.pieces;
+        for (const [k, n] of Object.entries(l.breakdown)) breakdown[k] = (breakdown[k] || 0) + n;
+      }
+      unitCost = lines.reduce((s, l) => s + l.unitPrice * l.pieces, 0) / pieces;
+    } else {
+      // Own products only: the seller's wholesale brand must own the product.
+      const wholesale = await this.findBrand('wholesale_brands', accountId);
+      if (!wholesale || String(product.wholesale_brand_id) !== String(wholesale.id)) {
+        throw new ForbiddenException('You can only import your own wholesale products or products you bought.');
+      }
+      if (body?.packSizeId) {
+        const pack = await this.db.query(`SELECT quantity, pack_price, unit_price FROM wholesale_product_pack_sizes WHERE id::text = $1 AND product_id = $2`, [
+          String(body.packSizeId),
+          productId,
+        ]);
+        if (!pack.rows[0]) throw new BadRequestException('That pack does not belong to this product.');
+        const count = Math.floor(num(body.numberOfPacks));
+        if (count < 1) throw new BadRequestException('Number of packs must be at least 1.');
+        const perPack = Math.max(1, Math.floor(num(pack.rows[0].quantity)));
+        pieces = count * perPack;
+        unitCost = pack.rows[0].unit_price != null ? num(pack.rows[0].unit_price) : num(pack.rows[0].pack_price) / perPack;
+      } else {
+        pieces = Math.floor(num(body?.quantity));
+        if (pieces < 1) throw new BadRequestException('Quantity must be at least 1.');
+        unitCost = num(product.wholesale_price);
+      }
     }
-    return { id: inserted.rows[0].id, slug: inserted.rows[0].slug };
+
+    const price = num(body?.retailPrice);
+    const existing = await this.linkedRetailProduct(retail.id, productId);
+    if (!existing && price <= 0) throw new BadRequestException('Set a retail price above zero.');
+    if (price > 0 && unitCost > 0 && price < unitCost) {
+      throw new BadRequestException(`The retail price cannot be below your cost (${unitCost.toFixed(2)}).`);
+    }
+
+    const client = await this.db.pool.connect();
+    try {
+      await client.query('BEGIN');
+      let retailId: string;
+      let slug: string;
+      if (existing) {
+        retailId = String(existing.id);
+        slug = existing.slug;
+        await client.query(
+          `UPDATE retail_products
+              SET stock_quantity = COALESCE(stock_quantity, 0) + $2,
+                  retail_price = CASE WHEN $3::numeric > 0 THEN $3::numeric ELSE retail_price END,
+                  cost_price = CASE WHEN $4::bigint > 0 THEN $4::bigint ELSE cost_price END,
+                  updated_at = now()
+            WHERE id = $1`,
+          // cost_price is a whole-lira column
+          [retailId, pieces, price, Math.round(unitCost)],
+        );
+      } else {
+        slug = await this.uniqueSlug('retail_products', product.slug || 'product');
+        const inserted = await client.query(
+          `INSERT INTO retail_products (
+             id, retail_brand_id, name, slug, sku, description, short_description, retail_price, cost_price, stock_quantity,
+             track_inventory, status, category_id, subcategory_id, product_details, info_sections,
+             source_wholesale_product_id, source_wholesale_slug, is_auto_imported, created_at, updated_at
+           ) VALUES (
+             gen_random_uuid(), $1,$2,$3,$4,$5,$6,$7,$8,$9, true, 'draft', $10,$11,$12, '[]'::jsonb, $13,$14, true, now(), now()
+           ) RETURNING id, slug`,
+          [
+            retail.id,
+            product.name,
+            slug,
+            product.sku,
+            product.description,
+            product.short_description,
+            price,
+            Math.round(unitCost), // whole-lira column
+            pieces,
+            product.category_id,
+            product.subcategory_id,
+            product.product_details ? JSON.stringify(product.product_details) : null,
+            product.id,
+            product.slug,
+          ],
+        );
+        retailId = String(inserted.rows[0].id);
+        slug = inserted.rows[0].slug;
+        const images = await client.query(`SELECT * FROM wholesale_product_images WHERE product_id = $1 ORDER BY display_order`, [product.id]);
+        for (const image of images.rows) {
+          await client.query(
+            `INSERT INTO retail_product_images (id, product_id, image_url, display_order, is_primary, alt_text, created_at)
+             VALUES (gen_random_uuid(), $1,$2,$3,$4,$5, now())`,
+            [retailId, image.image_url, image.display_order || 0, Boolean(image.is_primary), image.alt_text || null],
+          );
+        }
+      }
+
+      // Sizes and colours: one stock row per combination, plus the options the product page shows.
+      if (Object.keys(breakdown).length) {
+        const packs = await client.query(`SELECT variants FROM wholesale_product_pack_sizes WHERE product_id = $1`, [product.id]);
+        const colourInfo = new Map<string, { value: string | null; images: unknown }>();
+        for (const p of packs.rows) {
+          for (const v of Array.isArray(p.variants) ? p.variants : []) {
+            if (v?.color != null && !colourInfo.has(String(v.color))) {
+              colourInfo.set(String(v.color), { value: v.colorValue || v.color_value || null, images: v.imageIndices ?? v.image_indices ?? null });
+            }
+          }
+        }
+        const current = await client.query(`SELECT variation_type, name, display_order FROM retail_product_variations WHERE product_id = $1`, [retailId]);
+        const have = new Set(current.rows.map((v: any) => `${v.variation_type}:${v.name}`));
+        let order = current.rows.reduce((m: number, v: any) => Math.max(m, num(v.display_order) + 1), 0);
+        for (const [key, n] of Object.entries(breakdown)) {
+          for (const part of key.split('|')) {
+            const at = part.indexOf(':');
+            if (at <= 0) continue;
+            const type = part.slice(0, at);
+            const name = part.slice(at + 1);
+            if (have.has(part)) continue;
+            have.add(part);
+            const colour = /colou?r|renk/i.test(type) ? colourInfo.get(name) : undefined;
+            await client.query(
+              `INSERT INTO retail_product_variations (id, product_id, variation_type, name, value, is_available, image_indices, display_order)
+               VALUES (gen_random_uuid(), $1, $2, $3, $4, true, $5, $6)`,
+              [retailId, type, name, colour?.value || name, colour?.images != null ? JSON.stringify(colour.images) : null, order++],
+            );
+          }
+          const row = await client.query(`SELECT id FROM retail_product_inventory WHERE product_id = $1 AND combination_key = $2 LIMIT 1`, [retailId, key]);
+          if (row.rows[0]) {
+            await client.query(`UPDATE retail_product_inventory SET stock_quantity = COALESCE(stock_quantity, 0) + $2 WHERE id = $1`, [row.rows[0].id, n]);
+          } else {
+            await client.query(
+              `INSERT INTO retail_product_inventory (id, product_id, combination_key, stock_quantity) VALUES (gen_random_uuid(), $1, $2, $3)`,
+              [retailId, key, n],
+            );
+          }
+        }
+      }
+
+      for (const l of lines) {
+        await client.query(
+          `INSERT INTO retail_wholesale_imports (retail_brand_id, retail_product_id, wholesale_product_id, order_id, line_index, pieces)
+           VALUES ($1, $2, $3, $4, $5, $6)`,
+          [retail.id, retailId, productId, l.orderId, l.lineIndex, l.pieces],
+        );
+      }
+      await client.query('COMMIT');
+      return { id: retailId, slug, pieces, restocked: Boolean(existing), breakdown };
+    } catch (err) {
+      await client.query('ROLLBACK').catch(() => undefined);
+      if ((err as any)?.code === '23505') throw new ConflictException('These items were just imported. Refresh the page.');
+      throw err;
+    } finally {
+      client.release();
+    }
   }
 
   // ── Seller orders ────────────────────────────────────────────────────────

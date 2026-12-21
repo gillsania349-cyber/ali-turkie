@@ -503,6 +503,21 @@ export class DbService implements OnModuleInit, OnModuleDestroy {
         ON redeem_codes (brand_id, is_active, created_at DESC);
       CREATE INDEX IF NOT EXISTS redeem_codes_product_idx
         ON redeem_codes (product_id) WHERE product_id IS NOT NULL;
+      -- Which bought wholesale order lines a retailer has moved into a retail product,
+      -- so each line is stocked once and a reorder adds to the same product.
+      CREATE TABLE IF NOT EXISTS retail_wholesale_imports (
+        id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+        retail_brand_id uuid NOT NULL,
+        retail_product_id uuid NOT NULL,
+        wholesale_product_id uuid NOT NULL,
+        order_id uuid NOT NULL,
+        line_index int NOT NULL,
+        pieces int NOT NULL DEFAULT 0,
+        created_at timestamptz DEFAULT now(),
+        UNIQUE (order_id, line_index)
+      );
+      CREATE INDEX IF NOT EXISTS retail_wholesale_imports_product_idx
+        ON retail_wholesale_imports (retail_product_id);
     `);
   }
 

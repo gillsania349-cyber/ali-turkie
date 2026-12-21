@@ -82,6 +82,8 @@ type FieldKey = Exclude<keyof FormState, 'categories'> | 'categories';
 export default function SellerApplication({ section, api }: { section: Section; api: BrandApi }) {
   const ui = useUi();
   const isWholesale = section === 'wholesale';
+  // Applying in a section already answers "wholesaler or retailer", so that question is not asked.
+  const sectionBusinessType = isWholesale ? 'wholesaler' : 'retailer';
   const registerPath = `/${section}/brands/register`;
   const { categories: categoryOptions } = useCategories(false);
 
@@ -256,7 +258,7 @@ export default function SellerApplication({ section, api }: { section: Section; 
           companyName: form.companyName,
           taxNumber: form.taxNumber,
           taxOffice: form.taxOffice,
-          businessType: form.businessType,
+          businessType: sectionBusinessType,
           brandName: form.brandName,
           displayName: form.displayName,
           description: form.description,
@@ -512,26 +514,6 @@ export default function SellerApplication({ section, api }: { section: Section; 
             {field('taxOffice', ui('Tax office', 'Vergi dairesi'), input('taxOffice', { placeholder: ui('e.g. Beyazıt', 'örn. Beyazıt') }), {
               optional: true,
             })}
-            <div className="sp-field is-wide">
-              <label>
-                {ui('What best describes you?', 'Sizi en iyi ne tanımlar?')}
-                <small>{ui('optional', 'isteğe bağlı')}</small>
-              </label>
-              <div className="sp-chips" role="radiogroup">
-                {businessTypes.map((t) => (
-                  <button
-                    key={t.value}
-                    type="button"
-                    role="radio"
-                    aria-checked={form.businessType === t.value}
-                    className={form.businessType === t.value ? 'on' : ''}
-                    onClick={() => set('businessType', form.businessType === t.value ? '' : t.value)}
-                  >
-                    {t.label}
-                  </button>
-                ))}
-              </div>
-            </div>
             </div>
           </div>
         ) : null}
@@ -720,7 +702,7 @@ export default function SellerApplication({ section, api }: { section: Section; 
                   [ui('Company name', 'Firma unvanı'), form.companyName],
                   [ui('Tax number', 'Vergi numarası'), form.taxNumber],
                   [ui('Tax office', 'Vergi dairesi'), form.taxOffice || '—'],
-                  [ui('Business type', 'İşletme türü'), businessTypes.find((t) => t.value === form.businessType)?.label || '—'],
+                  [ui('Business type', 'İşletme türü'), businessTypes.find((t) => t.value === sectionBusinessType)?.label || '—'],
                 ],
               },
               {
