@@ -2565,3 +2565,6 @@
     margin-right: auto;
   }
 }
+
+/* social pages are white edge to edge (no grey strip right of the page column) */
+.gpr-wrap[data-w='s'] { background: #fff; }

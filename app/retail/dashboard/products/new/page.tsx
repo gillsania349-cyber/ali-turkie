@@ -7,6 +7,7 @@ import { tokenStorage } from '@/lib/auth';
 import { brandApi, retailProductsApi } from '@/lib/api';
 import { ConfirmDialog, PageHeader } from '@/components/dashboard/DashUi';
 import OtherImagesGallery, { type OtherGalleryImage } from '@/components/dashboard/OtherImagesGallery';
+import ImageColorPicker from '@/components/ui/ImageColorPicker';
 import ProductInfoSectionsEditor from '@/components/dashboard/ProductInfoSectionsEditor';
 import { sanitizeInfoSections, type InfoSection } from '@/lib/retail/info-sections';
 
@@ -245,6 +246,18 @@ export default function NewRetailProductPage() {
                   >
                     ✕
                   </button>
+                </div>
+              ) : null}
+              {cover ? (
+                <div className="w-full max-w-xs">
+                  <ImageColorPicker
+                    label="Colour of the cover photo"
+                    colorName={cover.colorName}
+                    colorValue={cover.colorValue}
+                    onChange={(colorName, colorValue) =>
+                      setImages((list) => list.map((img) => (img.isPrimary ? { ...img, colorName, colorValue } : img)))
+                    }
+                  />
                 </div>
               ) : null}
               <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-sky-800 underline">

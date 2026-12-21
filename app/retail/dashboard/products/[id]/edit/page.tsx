@@ -9,6 +9,7 @@ import { getApiErrorMessage } from '@/lib/api-error';
 import CategorySelect from '@/components/ui/CategorySelect';
 import VariationImageEditor, { EditVariation } from '@/components/retail/VariationImageEditor';
 import OtherImagesGallery, { type OtherGalleryImage } from '@/components/dashboard/OtherImagesGallery';
+import ImageColorPicker from '@/components/ui/ImageColorPicker';
 import ProductInfoSectionsEditor from '@/components/dashboard/ProductInfoSectionsEditor';
 import { parseInfoSections, sanitizeInfoSections, type InfoSection } from '@/lib/retail/info-sections';
 import { remapIndicesAfterImageRemoval } from '@/lib/retail/variation-images';
@@ -635,6 +636,18 @@ export default function EditRetailProductPage() {
               ) : (
                 <p className="text-sm text-gray-500">No cover yet.</p>
               )}
+              {coverImage ? (
+                <div className="mt-3 w-full max-w-xs">
+                  <ImageColorPicker
+                    label="Colour of the cover photo"
+                    colorName={coverImage.colorName}
+                    colorValue={coverImage.colorValue}
+                    onChange={(colorName, colorValue) =>
+                      setImages((list) => list.map((img) => (img === coverImage ? { ...img, colorName, colorValue } : img)))
+                    }
+                  />
+                </div>
+              ) : null}
               <label className="mt-2 inline-flex cursor-pointer text-sm font-medium text-sky-800 underline">
                 {uploadingImage ? 'Uploading…' : coverImage ? 'Replace cover' : 'Upload cover'}
                 <input

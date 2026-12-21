@@ -108,8 +108,8 @@ export default function SiteHeaderShell({
       </div>
       {/* the landing page's colours and fonts for the section (see gp-skin.css) */}
       <div className="gp-skin" data-world={world || 'home'}>
-        {world ? (
-          // left icon rail (wholesale, retail and social) beside the page (see WorldRail / .gpr in gp-site.css)
+        {world === 'p' || world === 's' ? (
+          // left icon rail (retail and social only) beside the page (see WorldRail / .gpr in gp-site.css)
           <div className="gpr-wrap" data-w={world}>
             <WorldRail world={world} />
             <GprMain>{children}</GprMain>

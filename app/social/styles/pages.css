@@ -4,9 +4,10 @@
 .g-home {
   display: grid;
   /* the feed and its side rail span the same width as every other social page */
-  grid-template-columns: minmax(0, 600px) 340px;
-  justify-content: space-between;
-  gap: 48px;
+  /* the side column sits right next to the feed, not pushed to the far edge */
+  grid-template-columns: minmax(0, 620px) 340px;
+  justify-content: start;
+  gap: 32px;
   max-width: var(--content-max);
   margin: 0 auto;
 }
@@ -997,3 +998,25 @@
 .g-faq:first-child { border-top: 0; }
 .g-faq button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; font-weight: 650; text-align: left; }
 .g-faq p { padding: 0 16px 14px; color: var(--text-2); font-size: 14.5px; line-height: 1.55; }
+
+/* Home side column: each block is a card with even inner spacing */
+.g-rail { display: grid; gap: 16px; padding-top: 4px; }
+.g-rail > section,
+.g-rail > .g-rail-me,
+.g-rail > .g-rail-foot {
+  margin: 0 !important;
+  padding: 16px 18px;
+  background: var(--bg, #fff);
+  border: 1px solid var(--line, #ecebe6);
+  border-radius: 16px;
+}
+.g-rail > section > .g-between { margin-bottom: 8px !important; }
+.g-rail-title { font-size: 15px; color: var(--text, #1a1a18); }
+.g-rail-person,
+.g-rail-live { padding: 8px 0; }
+.g-rail-person + .g-rail-person,
+.g-rail-live + .g-rail-live { border-top: 1px solid var(--line-2, #f2f1ed); }
+.g-rail-person .g-text-btn { padding: 6px 12px; border-radius: 999px; background: var(--surface-2, #f5f4f0); font-weight: 700; }
+.g-rail-person .g-text-btn:hover { background: var(--line, #ecebe6); }
+.g-rail-live img { width: 48px; height: 48px; }
+.g-rail-foot { font-size: 12px; line-height: 1.8; }
